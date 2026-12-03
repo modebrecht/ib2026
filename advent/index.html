@@ -16,25 +16,18 @@
   h1,h2{font-family:Georgia,serif;font-weight:600}
   h1{font-size:clamp(2.25rem,7vw,5.35rem);line-height:1.04;letter-spacing:-.045em}
   h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.15;letter-spacing:-.025em}
-  button{font:inherit}
-  [hidden]{display:none!important}
   .wrap{width:min(69rem,calc(100% - 2.5rem));margin-inline:auto}
   .skip{position:absolute;top:1rem;left:1rem;z-index:5;background:white;color:var(--ink);padding:.6rem;transform:translateY(-200%)}
   .skip:focus{transform:none}
   .mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#0c2329 12%,#17383c 69%,#25474a);color:#fff9eb}
   .mast :focus-visible{outline-color:var(--gold)}
-  .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:4rem;flex-wrap:wrap;border-bottom:1px solid #ffedcc31}
-  .top a,.top button{font-size:.9rem;font-weight:650}
-  .top button{border:1px solid #f3e7d39c;border-radius:2rem;padding:.32em .95em;color:inherit;background:#0f292f;cursor:pointer;min-height:2.5rem}
   .hero{position:relative;z-index:2;padding-block:clamp(2.4rem,5vw,4.4rem) clamp(11rem,19vw,18rem)}
   .eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:780;color:var(--wine);margin-bottom:.72rem}
-  .mast .eyebrow{color:var(--gold)}
-  .hero p:not(.eyebrow){max-width:42ch;margin-top:1.25rem;color:#f6ebda;font-size:clamp(1rem,2vw,1.2rem)}
+  .hero p{max-width:42ch;margin-top:1.25rem;color:#f6ebda;font-size:clamp(1rem,2vw,1.2rem)}
   .winter-scene{position:absolute;inset:auto 0 0;display:block;width:100%;height:clamp(10.75rem,24vw,21rem);z-index:0;pointer-events:none}
   .hero h1,.hero p{text-shadow:0 2px 18px #0b2128,0 1px 4px #0b2128}
   .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
   .flake{position:absolute;left:var(--x);top:-1rem;width:var(--size);height:var(--size);border-radius:50%;background:#fff6dd;opacity:var(--alpha);animation:drift var(--time) linear var(--delay) infinite}
-  .snow.paused .flake{animation-play-state:paused}
   @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.4rem,var(--fall,32rem),0)}}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:1rem;box-shadow:0 .32rem 0 #50452c0a;margin:1.65rem auto 2.55rem;padding:0}
   .facts li{display:grid;gap:.1rem;align-content:start;list-style:none;padding:.9rem 1.1rem}
@@ -62,7 +55,7 @@
   footer{padding:.95rem 0 1.65rem;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
   @media(max-width:700px){.hero{padding-block:2.35rem 11rem}.body-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
   @media(max-width:365px){.wrap{width:calc(100% - 1.5rem)}.facts li{padding:.7rem}}
-  @media print{body,.mast,.sheet,.facts{background:#fff;color:#111;box-shadow:none}.mast .eyebrow,.hero p:not(.eyebrow){color:#111}.top,.snow,.winter-scene,.skip,footer{display:none}.wrap{width:100%}.hero{display:block;padding:0 0 .8rem}.facts{margin:.5rem 0 1rem}.sheet{break-inside:avoid;padding:1rem}.body-grid{display:block}.side{display:block}.side .sheet{margin-top:.75rem}}
+  @media print{body,.mast,.sheet,.facts{background:#fff;color:#111;box-shadow:none}.hero p{color:#111}.snow,.winter-scene,.skip,footer{display:none}.wrap{width:100%}.hero{display:block;padding:0 0 .8rem}.facts{margin:.5rem 0 1rem}.sheet{break-inside:avoid;padding:1rem}.body-grid{display:block}.side{display:block}.side .sheet{margin-top:.75rem}}
 </style>
 </head>
 <body>
@@ -109,13 +102,8 @@
   </svg>
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="top">
-      <a href="../">‹ Zurück zu IB 2026</a>
-      <button type="button" id="snow-toggle" hidden>Schnee pausieren</button>
-    </div>
     <div class="hero">
       <div>
-        <p class="eyebrow">IB 2026 · Aufgabe 1 · Kreativ mit KI</p>
         <h1>Deine Advents&shy;geschichte</h1>
         <p>Ein kalter Abend. Irgendwo brennt noch Licht. Was danach passiert, entscheidest du.</p>
       </div>
@@ -136,7 +124,7 @@
         <h2 id="work">Schreib deine eigene Adventsgeschichte</h2>
         <p>Deine Geschichte spielt im Advent. Deine Hauptfigur ist ein Lebewesen, zum Beispiel ein Mensch oder ein Tier. Ob die Geschichte lustig, spannend oder geheimnisvoll wird, entscheidest du.</p>
         <ol class="steps">
-          <li><strong>Erfinde den Anfang.</strong> Entscheide, wer die Hauptfigur ist, wo die Geschichte spielt und was Unerwartetes passiert.</li>
+          <li><strong>Erfinde den Anfang.</strong> Entscheide, wer die Hauptfigur ist, wo die Geschichte spielt und was passiert.</li>
           <li><strong>Schreib mit oder ohne KI.</strong> KI darf Ideen liefern, einzelne Szenen schreiben oder einen ganzen Entwurf machen. Wenn du KI nutzt, probiere mindestens eine gezielte Nachfrage aus. Sag zum Beispiel, welche Stelle anders klingen oder was eine Figur anders machen soll. Gib der KI keine echten Namen oder privaten Angaben.
             <div class="ai-links" aria-label="KI-Chats">
               <a href="https://chat.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">↗</span></a>
@@ -168,7 +156,6 @@
 <script>
   (() => {
     const layer = document.querySelector('.snow');
-    const toggle = document.querySelector('#snow-toggle');
     for (let i = 0; i < 33; i++) {
       const flake = document.createElement('span');
       flake.className = 'flake';
@@ -180,11 +167,6 @@
       layer.append(flake);
     }
     new ResizeObserver(() => layer.style.setProperty('--fall', layer.clientHeight + 24 + 'px')).observe(layer);
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const paused = layer.classList.toggle('paused');
-      toggle.textContent = paused ? 'Schnee starten' : 'Schnee pausieren';
-    });
   })();
 </script>
 </body>
