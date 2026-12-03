@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IB 2026: Schreibe deine eigene Adventsgeschichte mit Unterstützung von KI und gestalte sie in Word.">
+<meta name="robots" content="noindex">
+<title>Deine Adventsgeschichte | IB 2026</title>
+<style>
+  :root{color-scheme:light;--ink:#182b2d;--muted:#415653;--pine:#174941;--paper:#fffdf7;--page:#f4efe5;--wine:#7e3140;--line:#ded5c5;--night:#10282e;--gold:#ffdb98}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+  a{color:inherit;text-underline-offset:.22em}
+  :focus-visible{outline:3px solid #a54938;outline-offset:4px}
+  h1,h2,p{margin:0}
+  h1,h2,.story-hook{font-family:Georgia,serif;font-weight:600}
+  h1{font-size:clamp(2.25rem,7vw,5.35rem);line-height:1.04;letter-spacing:-.045em}
+  h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.15;letter-spacing:-.025em}
+  button{font:inherit}
+  [hidden]{display:none!important}
+  .wrap{width:min(69rem,calc(100% - 2.5rem));margin-inline:auto}
+  .skip{position:absolute;top:1rem;left:1rem;z-index:5;background:white;color:var(--ink);padding:.6rem;transform:translateY(-200%)}
+  .skip:focus{transform:none}
+  .mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#0c2329 12%,#17383c 69%,#25474a);color:#fff9eb}
+  .mast :focus-visible{outline-color:var(--gold)}
+  .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:4rem;flex-wrap:wrap;border-bottom:1px solid #ffedcc31}
+  .top a,.top button{font-size:.9rem;font-weight:650}
+  .top button{border:1px solid #f3e7d39c;border-radius:2rem;padding:.32em .95em;color:inherit;background:#0f292f;cursor:pointer;min-height:2.5rem}
+  .hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;gap:1.1rem;padding-block:clamp(2.4rem,6vw,5.2rem) clamp(2rem,5vw,4.4rem)}
+  .eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:780;color:var(--wine);margin-bottom:.72rem}
+  .mast .eyebrow{color:var(--gold)}
+  .hero p:not(.eyebrow){max-width:42ch;margin-top:1.25rem;color:#f6ebda;font-size:clamp(1rem,2vw,1.2rem)}
+  .hero svg{width:100%;height:auto;display:block}
+  .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .flake{position:absolute;left:var(--x);top:-1rem;width:var(--size);height:var(--size);border-radius:50%;background:#fff6dd;opacity:var(--alpha);animation:drift var(--time) linear var(--delay) infinite}
+  .snow.paused .flake{animation-play-state:paused}
+  @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.4rem,var(--fall,32rem),0)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snow{display:none}}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:1rem;box-shadow:0 .32rem 0 #50452c0a;margin:1.65rem auto 2.55rem;padding:0}
+  .facts li{display:grid;gap:.1rem;align-content:start;list-style:none;padding:.9rem 1.1rem}
+  .facts li+li{border-left:1px solid var(--line)}
+  .facts small{font-size:.79rem;color:var(--muted)}
+  .facts strong{font-size:1.05rem}
+  .body-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+  .sheet{background:var(--paper);border:1px solid var(--line);border-radius:1.05rem;padding:clamp(1.15rem,3.5vw,2rem)}
+  .flow,.side{display:grid;gap:1.2rem}
+  .sheet h2+p,.sheet p+p{margin-top:.7rem}
+  .steps{list-style:none;margin:1.1rem 0 0;padding:0;counter-reset:step}
+  .steps li{position:relative;padding:.85rem 0 .85rem 2.8rem;counter-increment:step}
+  .steps li+li{border-top:1px solid var(--line)}
+  .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;top:.96rem;left:0;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#e6eee7;color:var(--pine);font-size:.76rem;font-weight:800}
+  .steps strong{display:block;margin-bottom:.17rem;color:var(--pine)}
+  .idea{background:#efe4d6;border-color:#ddcab1}
+  .story-hook{font-size:1.42rem;line-height:1.36;color:#62333e}
+  .note{font-size:.9rem;color:var(--muted)}
+  .check{margin:1rem 0 0;padding-left:1.25rem}
+  .check li+li{margin-top:.48rem}
+  .check li::marker{color:var(--wine)}
+  .next{margin:1.4rem 0 2.4rem;display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#dfeae1;border-color:#c2d5ca}
+  .next a{background:var(--pine);color:white;padding:.65rem .95rem;border-radius:.5rem;font-weight:700;text-decoration:none}
+  .next a:hover{text-decoration:underline}
+  footer{padding:.95rem 0 1.65rem;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+  @media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{width:min(81%,22rem);justify-self:end;margin-top:-.6rem}.body-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media(max-width:365px){.wrap{width:calc(100% - 1.5rem)}.facts li{padding:.7rem}}
+  @media print{body,.mast,.sheet,.facts,.idea,.next{background:#fff;color:#111;box-shadow:none}.mast .eyebrow,.hero p:not(.eyebrow),.next a{color:#111}.top,.snow,.hero svg,.skip,footer{display:none}.wrap{width:100%}.hero{display:block;padding:0 0 .8rem}.facts{margin:.5rem 0 1rem}.sheet{break-inside:avoid;padding:1rem}.next a{background:none;padding:0}.body-grid{display:block}.side{display:block}.side .sheet{margin-top:.75rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#auftrag">Zum Auftrag</a>
+<header class="mast">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top">
+      <a href="../">‹ Zurück zu IB 2026</a>
+      <button type="button" id="snow-toggle" hidden>Schnee pausieren</button>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">IB 2026 · Aufgabe 1 · Kreativ mit KI</p>
+        <h1>Deine Advents&shy;geschichte</h1>
+        <p>Ein kalter Abend. Irgendwo brennt noch Licht. Was danach passiert, entscheidest du.</p>
+      </div>
+      <svg viewBox="0 0 440 273" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="snowbank" x2="0%" y2="100%"><stop stop-color="#c5dcd5"/><stop offset="1" stop-color="#658b89"/></linearGradient>
+          <radialGradient id="glow"><stop stop-color="#ffca72" stop-opacity=".45"/><stop offset="1" stop-color="#ffca72" stop-opacity="0"/></radialGradient>
+          <path id="fir" d="M0 0l15 29h-7l14 24h-8l14 23H4v10h-8V76h-24l14-23h-8l14-24h-7z"/>
+        </defs>
+        <circle cx="319" cy="65" r="65" fill="url(#glow)"/>
+        <circle cx="319" cy="65" r="36" fill="#ffdfa5"/>
+        <path d="M296 51a32 32 0 0 0 45 43 36 36 0 0 1-45-43Z" fill="#e8b978" opacity=".6"/>
+        <path d="M0 183 85 102l59 43 69-67 78 61 62-36 87 63v59H0Z" fill="#34575c"/>
+        <path d="m85 102 19 36-19-8-19 9ZM213 78l23 42-22-13-27 14ZM353 103l26 32-27-10-17 7Z" fill="#8fafad"/>
+        <g fill="#123337"><use href="#fir" transform="translate(39 120) scale(1.13)"/><use href="#fir" transform="translate(89 134) scale(.92)"/><use href="#fir" transform="translate(383 112) scale(1.16)"/><use href="#fir" transform="translate(419 147) scale(.8)"/><use href="#fir" transform="translate(140 145) scale(.74)"/></g>
+        <path d="M0 215c63-24 108-19 167-5 109 26 187-30 273-7v70H0Z" fill="url(#snowbank)"/>
+        <path d="M235 222c-3 12 52 11 69 24 9 6 6 15 4 27h61c-5-29-34-42-60-45-13-2-33-7-32-11Z" fill="#f9e4b7" opacity=".55"/>
+        <circle cx="238" cy="190" r="71" fill="url(#glow)"/>
+        <path d="M266 139h10v25h-10z" fill="#9a6454"/>
+        <path d="M195 170h96v56h-96z" fill="#8d4e40"/>
+        <path d="M185 175l57-48 60 48z" fill="#a9624d"/>
+        <path d="m182 174 60-51 62 51-7 4-55-44-55 44z" fill="#f3f1df"/>
+        <path d="M233 204h17v22h-17z" fill="#603d37"/>
+        <path d="M206 189h15v16h-15zm58 0h15v16h-15zm-28-37h12v12h-12z" fill="#ffdc89"/>
+        <path d="M206 197h15m-7.5-8v16m50.5-8h15m-7.5-8v16" fill="none" stroke="#a9624d" stroke-width="1.4"/>
+        <path d="M225 226h34" stroke="#f4edda" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#fff5d9"><circle cx="42" cy="49" r="2"/><circle cx="104" cy="31" r="1.6"/><circle cx="170" cy="71" r="1.6"/><circle cx="249" cy="41" r="2"/><circle cx="398" cy="54" r="1.5"/><path d="M131 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm241-46 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="auftrag" tabindex="-1">
+  <ul class="facts" aria-label="Auftrag auf einen Blick">
+    <li><small>Arbeitsform</small><strong>Einzelarbeit</strong></li>
+    <li><small>Umfang</small><strong>4 A4-Seiten</strong></li>
+    <li><small>Gestaltung</small><strong>Bilder freiwillig</strong></li>
+    <li><small>Abgabe</small><strong>Word-Datei (.docx)</strong></li>
+  </ul>
+  <div class="body-grid">
+    <div class="flow">
+      <section class="sheet" aria-labelledby="work">
+        <p class="eyebrow">Dein Auftrag</p>
+        <h2 id="work">Schreib deine eigene Adventsgeschichte</h2>
+        <p>Ein Mensch, ein Tier oder beide? Lustig, spannend oder geheimnisvoll? Du bestimmst die Figuren und die Handlung. Deine Geschichte spielt im Advent.</p>
+        <ol class="steps">
+          <li><strong>Erfinde den Anfang.</strong> Entscheide, wer die Hauptfigur ist, wo die Geschichte spielt und was Unerwartetes passiert.</li>
+          <li><strong>Schreib mit oder ohne KI.</strong> KI darf Ideen liefern, einzelne Szenen schreiben oder einen ganzen Entwurf machen. Wenn du KI nutzt, probiere mindestens eine gezielte Nachfrage aus. Sag zum Beispiel, welche Stelle anders klingen oder was eine Figur anders machen soll. Gib der KI keine echten Namen oder privaten Angaben.</li>
+          <li><strong>Lies deine Geschichte durch.</strong> Passt alles zusammen? Gibt es einen Anfang, etwas Spannendes in der Mitte und einen Schluss? Überarbeite Stellen, die nicht zu deiner Idee passen.</li>
+          <li><strong>Gestalte sie in Word.</strong> Setz einen schönen Titel oben auf die erste Seite. Verwende eine gut lesbare Schrift und Absätze. Wenn du möchtest, ergänze ein Bild oder passende Verzierungen. Die fertige Geschichte umfasst vier A4-Seiten.</li>
+        </ol>
+      </section>
+    </div>
+    <aside class="side" aria-label="Schreibhilfe und Abgabe">
+      <section class="sheet idea" aria-labelledby="idea">
+        <p class="eyebrow">Freiwillige Starthilfe</p>
+        <h2 id="idea">Noch keine Idee?</h2>
+        <p class="story-hook">«Am Morgen des 24. Dezembers liegt etwas Unerwartetes vor der Tür.»</p>
+        <p class="note">Was liegt da? Wer findet es? Warum hätte es nie dort sein dürfen?</p>
+      </section>
+      <section class="sheet" aria-labelledby="submit">
+        <p class="eyebrow">Vor der Abgabe</p>
+        <h2 id="submit">Dein letzter Check</h2>
+        <ul class="check">
+          <li>Vier A4-Seiten mit einem schön gestalteten Titel.</li>
+          <li>Die Geschichte ist fertig und gut lesbar. Bilder und Deko sind freiwillig.</li>
+          <li>Wenn du KI genutzt hast: Schreib ans Ende einen Satz dazu, was du der KI zuerst gesagt und was du danach präzisiert hast.</li>
+          <li>Gib die Geschichte als <strong>Word-Datei (.docx)</strong> ab.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <section class="sheet next" aria-labelledby="next">
+    <div><p class="eyebrow">Aufgabe 2</p><h2 id="next">KI clever nutzen</h2><p>Schau dir auf IB-PE Level 1 «Klar fragen» und Level 2 «Nachfragen» an.</p></div>
+    <a href="https://ib-pe.vercel.app/ki/">Zu IB-PE →</a>
+  </section>
+</main>
+<footer><div class="wrap">Informatische Bildung · 8. Klasse</div></footer>
+<script>
+  (() => {
+    const layer = document.querySelector('.snow');
+    const toggle = document.querySelector('#snow-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    for (let i = 0; i < 33; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.style.setProperty('--x', 2 + (i * 31.1) % 96 + '%');
+      flake.style.setProperty('--size', 2 + (i % 4) + 'px');
+      flake.style.setProperty('--alpha', (0.20 + (i % 6) * .095).toFixed(2));
+      flake.style.setProperty('--time', 10 + (i % 9) + 's');
+      flake.style.setProperty('--delay', -(i * 3.44 % 16) + 's');
+      layer.append(flake);
+    }
+    new ResizeObserver(() => layer.style.setProperty('--fall', layer.clientHeight + 24 + 'px')).observe(layer);
+    const syncMotion = () => { toggle.hidden = reducedMotion.matches; };
+    reducedMotion.addEventListener('change', syncMotion);
+    syncMotion();
+    toggle.addEventListener('click', () => {
+      const paused = layer.classList.toggle('paused');
+      toggle.textContent = paused ? 'Schnee starten' : 'Schnee pausieren';
+    });
+  })();
+</script>
+</body>
+</html>
