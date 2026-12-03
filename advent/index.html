@@ -50,6 +50,12 @@
   .steps li+li{border-top:1px solid var(--line)}
   .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;top:.96rem;left:0;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#e6eee7;color:var(--pine);font-size:.76rem;font-weight:800}
   .steps strong{display:block;margin-bottom:.17rem;color:var(--pine)}
+  .ai-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+  .ai-links a{display:inline-flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:2.75rem;padding:.36rem .8rem;border:1px solid var(--pine);border-radius:.55rem;background:#e6eee7;color:var(--pine);text-decoration:none;font-weight:700}
+  .ai-links a:first-child,.ai-links a:hover{background:var(--pine);color:white}
+  .ai-links a:first-child:hover{background:#0e3631}
+  .ai-links span{font-size:.85em}
+  .ai-compare{margin-top:.65rem;font-size:.91rem;color:var(--muted)}
   .check{margin:1rem 0 0;padding-left:1.25rem}
   .check li+li{margin-top:.48rem}
   .check li::marker{color:var(--wine)}
@@ -131,7 +137,14 @@
         <p>Deine Geschichte spielt im Advent. Deine Hauptfigur ist ein Lebewesen, zum Beispiel ein Mensch oder ein Tier. Ob die Geschichte lustig, spannend oder geheimnisvoll wird, entscheidest du.</p>
         <ol class="steps">
           <li><strong>Erfinde den Anfang.</strong> Entscheide, wer die Hauptfigur ist, wo die Geschichte spielt und was Unerwartetes passiert.</li>
-          <li><strong>Schreib mit oder ohne KI.</strong> KI darf Ideen liefern, einzelne Szenen schreiben oder einen ganzen Entwurf machen. Wenn du KI nutzt, probiere mindestens eine gezielte Nachfrage aus. Sag zum Beispiel, welche Stelle anders klingen oder was eine Figur anders machen soll. Gib der KI keine echten Namen oder privaten Angaben. <a href="https://chat.com/" target="_blank" rel="noopener">ChatGPT öffnen ↗</a></li>
+          <li><strong>Schreib mit oder ohne KI.</strong> KI darf Ideen liefern, einzelne Szenen schreiben oder einen ganzen Entwurf machen. Wenn du KI nutzt, probiere mindestens eine gezielte Nachfrage aus. Sag zum Beispiel, welche Stelle anders klingen oder was eine Figur anders machen soll. Gib der KI keine echten Namen oder privaten Angaben.
+            <div class="ai-links" aria-label="KI-Chats">
+              <a href="https://chat.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">↗</span></a>
+              <a href="https://chat.mistral.ai/" target="_blank" rel="noopener">Mistral Vibe <span aria-hidden="true">↗</span></a>
+              <a href="https://chat.z.ai/" target="_blank" rel="noopener">Z.ai <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="ai-compare"><b>Freiwillig:</b> Gib zwei KIs denselben Schreibauftrag. Welchen Geschichtenanfang würdest du eher weiterlesen und warum?</p>
+          </li>
           <li><strong>Lies deine Geschichte durch.</strong> Passt alles zusammen? Gibt es einen Anfang, etwas Spannendes in der Mitte und einen Schluss? Überarbeite Stellen, die nicht zu deiner Idee passen.</li>
           <li><strong>Gestalte sie in Word.</strong> Setz einen schönen Titel oben auf die erste Seite. Verwende eine gut lesbare Schrift und Absätze. Wenn du möchtest, ergänze ein Bild oder passende Verzierungen. Die fertige Geschichte umfasst vier A4-Seiten.</li>
         </ol>
