@@ -24,15 +24,16 @@
   .skip:focus{transform:none}
   .mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#0c2329 12%,#17383c 69%,#25474a);color:#fff9eb}
   .mast :focus-visible{outline-color:var(--gold)}
-  .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:4rem;flex-wrap:wrap;border-bottom:1px solid #ffedcc31}
+  .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:4rem;flex-wrap:wrap;border-bottom:1px solid #ffedcc31}
   .top a,.top button{font-size:.9rem;font-weight:650}
   .top button{border:1px solid #f3e7d39c;border-radius:2rem;padding:.32em .95em;color:inherit;background:#0f292f;cursor:pointer;min-height:2.5rem}
-  .hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;gap:1.1rem;padding-block:clamp(2.4rem,6vw,5.2rem) clamp(2rem,5vw,4.4rem)}
+  .hero{position:relative;z-index:2;padding-block:clamp(2.4rem,5vw,4.4rem) clamp(11rem,19vw,18rem)}
   .eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:780;color:var(--wine);margin-bottom:.72rem}
   .mast .eyebrow{color:var(--gold)}
   .hero p:not(.eyebrow){max-width:42ch;margin-top:1.25rem;color:#f6ebda;font-size:clamp(1rem,2vw,1.2rem)}
-  .hero svg{width:100%;height:auto;display:block}
-  .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .winter-scene{position:absolute;inset:auto 0 0;display:block;width:100%;height:clamp(10.75rem,24vw,21rem);z-index:0;pointer-events:none}
+  .hero h1,.hero p{text-shadow:0 2px 18px #0b2128,0 1px 4px #0b2128}
+  .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
   .flake{position:absolute;left:var(--x);top:-1rem;width:var(--size);height:var(--size);border-radius:50%;background:#fff6dd;opacity:var(--alpha);animation:drift var(--time) linear var(--delay) infinite}
   .snow.paused .flake{animation-play-state:paused}
   @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.4rem,var(--fall,32rem),0)}}
@@ -61,14 +62,53 @@
   .next a{background:var(--pine);color:white;padding:.65rem .95rem;border-radius:.5rem;font-weight:700;text-decoration:none}
   .next a:hover{text-decoration:underline}
   footer{padding:.95rem 0 1.65rem;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
-  @media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{width:min(81%,22rem);justify-self:end;margin-top:-.6rem}.body-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media(max-width:700px){.hero{padding-block:2.35rem 11rem}.body-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
   @media(max-width:365px){.wrap{width:calc(100% - 1.5rem)}.facts li{padding:.7rem}}
-  @media print{body,.mast,.sheet,.facts,.idea,.next{background:#fff;color:#111;box-shadow:none}.mast .eyebrow,.hero p:not(.eyebrow),.next a{color:#111}.top,.snow,.hero svg,.skip,footer{display:none}.wrap{width:100%}.hero{display:block;padding:0 0 .8rem}.facts{margin:.5rem 0 1rem}.sheet{break-inside:avoid;padding:1rem}.next a{background:none;padding:0}.body-grid{display:block}.side{display:block}.side .sheet{margin-top:.75rem}}
+  @media print{body,.mast,.sheet,.facts,.idea,.next{background:#fff;color:#111;box-shadow:none}.mast .eyebrow,.hero p:not(.eyebrow),.next a{color:#111}.top,.snow,.winter-scene,.skip,footer{display:none}.wrap{width:100%}.hero{display:block;padding:0 0 .8rem}.facts{margin:.5rem 0 1rem}.sheet{break-inside:avoid;padding:1rem}.next a{background:none;padding:0}.body-grid{display:block}.side{display:block}.side .sheet{margin-top:.75rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#auftrag">Zum Auftrag</a>
 <header class="mast">
+  <svg class="winter-scene" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="snowbank" x2="0%" y2="100%"><stop stop-color="#c5dcd5"/><stop offset="1" stop-color="#658b89"/></linearGradient>
+          <radialGradient id="glow"><stop stop-color="#ffca72" stop-opacity=".45"/><stop offset="1" stop-color="#ffca72" stop-opacity="0"/></radialGradient>
+          <path id="fir" d="M0 0l15 29h-7l14 24h-8l14 23H4v10h-8V76h-24l14-23h-8l14-24h-7z"/>
+        </defs>
+    <circle cx="933" cy="61" r="62" fill="url(#glow)"/>
+    <circle cx="933" cy="61" r="36" fill="#ffdfa5"/>
+    <path d="M910 47a32 32 0 0 0 45 43 36 36 0 0 1-45-43Z" fill="#e8b978" opacity=".6"/>
+    <path d="m0 228 116-70 117 48 148-112 133 82 139-56 113 61 116-74 157 69 167-81 126 93 108-41V330H0Z" fill="#33585d"/>
+    <path d="m306 151 75-57 69 43-65-18-26 12-12-3zm551-28 25-16 59 26-39-7-22 8zm303-5 46-23 60 44-58-24-24 16z" fill="#8fafad" opacity=".8"/>
+    <path d="M0 245c128-42 213-34 337-9s208 29 318-13 185-36 279-17 206 48 296 24 140-30 210-31v131H0Z" fill="#25484a"/>
+    <g fill="#123337">
+      <use href="#fir" transform="translate(74 164) scale(1.24)"/><use href="#fir" transform="translate(121 178) scale(.9)"/>
+      <use href="#fir" transform="translate(240 185) scale(.75)"/><use href="#fir" transform="translate(504 171) scale(1.03)"/>
+      <use href="#fir" transform="translate(559 190) scale(.82)"/><use href="#fir" transform="translate(646 151) scale(1.25)"/>
+      <use href="#fir" transform="translate(692 176) scale(.92)"/><use href="#fir" transform="translate(977 184) scale(.9)"/>
+      <use href="#fir" transform="translate(1029 146) scale(1.3)"/><use href="#fir" transform="translate(1085 166) scale(1.1)"/>
+      <use href="#fir" transform="translate(1227 164) scale(.9)"/><use href="#fir" transform="translate(1384 156) scale(1.2)"/>
+    </g>
+    <path d="M0 261c140-38 230-20 357-1s190 24 304-4 187-34 283-15 166 27 268 11 148-21 228-20v98H0Z" fill="url(#snowbank)"/>
+    <path d="M860 266c15 8 78 4 101 19 20 13 0 31-9 45h59c12-22 6-40-21-51-37-15-97-10-114-17Z" fill="#f9e4b7" opacity=".68"/>
+    <g transform="translate(536 -38) scale(1.34)">
+        <circle cx="238" cy="190" r="71" fill="url(#glow)"/>
+        <path d="M266 139h10v25h-10z" fill="#9a6454"/>
+        <path d="M195 170h96v56h-96z" fill="#8d4e40"/>
+        <path d="M185 175l57-48 60 48z" fill="#a9624d"/>
+        <path d="m182 174 60-51 62 51-7 4-55-44-55 44z" fill="#f3f1df"/>
+        <path d="M233 204h17v22h-17z" fill="#603d37"/>
+        <path d="M206 189h15v16h-15zm58 0h15v16h-15zm-28-37h12v12h-12z" fill="#ffdc89"/>
+        <path d="M206 197h15m-7.5-8v16m50.5-8h15m-7.5-8v16" fill="none" stroke="#a9624d" stroke-width="1.4"/>
+        <path d="M225 226h34" stroke="#f4edda" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g fill="#fff5d9">
+      <circle cx="253" cy="103" r="1.8"/><circle cx="509" cy="78" r="1.9"/><circle cx="783" cy="53" r="2"/>
+      <circle cx="1081" cy="61" r="1.6"/><circle cx="1276" cy="82" r="1.8"/>
+      <path d="M684 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm370-36 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+    </g>
+  </svg>
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="top">
@@ -81,31 +121,6 @@
         <h1>Deine Advents&shy;geschichte</h1>
         <p>Ein kalter Abend. Irgendwo brennt noch Licht. Was danach passiert, entscheidest du.</p>
       </div>
-      <svg viewBox="0 0 440 273" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="snowbank" x2="0%" y2="100%"><stop stop-color="#c5dcd5"/><stop offset="1" stop-color="#658b89"/></linearGradient>
-          <radialGradient id="glow"><stop stop-color="#ffca72" stop-opacity=".45"/><stop offset="1" stop-color="#ffca72" stop-opacity="0"/></radialGradient>
-          <path id="fir" d="M0 0l15 29h-7l14 24h-8l14 23H4v10h-8V76h-24l14-23h-8l14-24h-7z"/>
-        </defs>
-        <circle cx="319" cy="65" r="65" fill="url(#glow)"/>
-        <circle cx="319" cy="65" r="36" fill="#ffdfa5"/>
-        <path d="M296 51a32 32 0 0 0 45 43 36 36 0 0 1-45-43Z" fill="#e8b978" opacity=".6"/>
-        <path d="M0 183 85 102l59 43 69-67 78 61 62-36 87 63v59H0Z" fill="#34575c"/>
-        <path d="m85 102 19 36-19-8-19 9ZM213 78l23 42-22-13-27 14ZM353 103l26 32-27-10-17 7Z" fill="#8fafad"/>
-        <g fill="#123337"><use href="#fir" transform="translate(39 120) scale(1.13)"/><use href="#fir" transform="translate(89 134) scale(.92)"/><use href="#fir" transform="translate(383 112) scale(1.16)"/><use href="#fir" transform="translate(419 147) scale(.8)"/><use href="#fir" transform="translate(140 145) scale(.74)"/></g>
-        <path d="M0 215c63-24 108-19 167-5 109 26 187-30 273-7v70H0Z" fill="url(#snowbank)"/>
-        <path d="M235 222c-3 12 52 11 69 24 9 6 6 15 4 27h61c-5-29-34-42-60-45-13-2-33-7-32-11Z" fill="#f9e4b7" opacity=".55"/>
-        <circle cx="238" cy="190" r="71" fill="url(#glow)"/>
-        <path d="M266 139h10v25h-10z" fill="#9a6454"/>
-        <path d="M195 170h96v56h-96z" fill="#8d4e40"/>
-        <path d="M185 175l57-48 60 48z" fill="#a9624d"/>
-        <path d="m182 174 60-51 62 51-7 4-55-44-55 44z" fill="#f3f1df"/>
-        <path d="M233 204h17v22h-17z" fill="#603d37"/>
-        <path d="M206 189h15v16h-15zm58 0h15v16h-15zm-28-37h12v12h-12z" fill="#ffdc89"/>
-        <path d="M206 197h15m-7.5-8v16m50.5-8h15m-7.5-8v16" fill="none" stroke="#a9624d" stroke-width="1.4"/>
-        <path d="M225 226h34" stroke="#f4edda" stroke-width="3" stroke-linecap="round"/>
-        <g fill="#fff5d9"><circle cx="42" cy="49" r="2"/><circle cx="104" cy="31" r="1.6"/><circle cx="170" cy="71" r="1.6"/><circle cx="249" cy="41" r="2"/><circle cx="398" cy="54" r="1.5"/><path d="M131 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm241-46 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
-      </svg>
     </div>
   </div>
 </header>
