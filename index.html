@@ -441,6 +441,40 @@
       background: var(--blue-soft);
     }
 
+    .ki-kachel summary { list-style: none; }
+    .ki-kachel summary::-webkit-details-marker { display: none; }
+    .ki-kachel[open] .toggle-arrow {
+      transform: rotate(180deg);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .ki-kachel[open] .kachel-body { display: block; }
+    .ki-kachel .unterkacheln { gap: 8px; }
+    .ki-kachel .ki-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .ki-kachel .ki-link:hover { background: var(--blue-soft); }
+    .ki-kachel :focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+    .ki-kachel .ki-step {
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--text);
+    }
+
     .kachel-body {
       display: none;
       padding: 0 20px 20px;
@@ -1775,6 +1809,29 @@
           <span class="class-badge">B25</span>
           <h2 class="column-title">Klasse B25</h2>
         </div>
+
+        <!-- KI-Einstieg: gemeinsame Kachel für B25 -->
+        <details class="kachel ki-kachel" id="kiKachel" open>
+          <summary class="kachel-header">
+            <div class="kachel-title-wrap">
+              <div class="kachel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg>
+              </div>
+              <h3 class="kachel-title">Kreativ mit KI</h3>
+            </div>
+            <div class="toggle-arrow" aria-hidden="true">▼</div>
+          </summary>
+          <div class="kachel-body">
+            <div class="unterkacheln">
+              <a class="unterkachel ki-link" href="advent/" target="_blank" rel="noopener">
+                <span class="ki-step">1</span><span>Adventsgeschichte</span><span aria-hidden="true">↗</span>
+              </a>
+              <a class="unterkachel ki-link" href="https://ib-pe.vercel.app/" target="_blank" rel="noopener">
+                <span class="ki-step">2</span><span>Prompt Engineering (IB-PE)</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </details>
 
         <!-- Tile 1: Tastenkombinationen -->
         <div class="kachel" id="tkKachel">
