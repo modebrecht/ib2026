@@ -1265,6 +1265,8 @@
 
     .footer-container { justify-content: space-between; }
 
+    .footer-links { column-gap: 8px; }
+
     .copyright {
       font-size: .94rem;
       font-weight: 600;
@@ -1272,14 +1274,24 @@
     }
 
     .footer-link {
-      padding: 8px 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--blue-soft);
       font-size: .94rem;
       font-weight: 600;
       color: var(--blue);
-      text-underline-offset: .2em;
+      text-decoration: none;
     }
 
-    .footer-link:hover { text-decoration-thickness: 2px; }
+    .footer-link:hover {
+      border-color: var(--action);
+      background: var(--action);
+      color: #fff;
+    }
 
     @media (max-width: 650px) {
       .home-hero::after {
@@ -1357,7 +1369,7 @@
 
   <main class="portal-shell">
     <section class="portal-hero home-hero" aria-labelledby="portal-title">
-      <img class="portal-hero-art" src="assets/ib2026-hardware.webp" alt="" width="1279" height="720" fetchpriority="high" />
+      <img class="portal-hero-art" src="assets/ib2026-abstract.webp" alt="" width="1279" height="720" fetchpriority="high" />
       <div class="portal-hero-copy">
         <h1 id="portal-title"><span>Informatische</span> <span>Bildung</span></h1>
         <p>Deine Kurse und Aufgaben an der GSU.</p>
