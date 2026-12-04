@@ -96,7 +96,9 @@ test.describe('TK2 production smoke: A1-A7', () => {
     await openTk(page, '/tk2/index.html');
 
     await expect(page.locator('#resumeBtn, .progress-card, .module-state, #module-pdf')).toHaveCount(0);
-    await downloadFrom(page, 'a[href="P1.docx"]', 'docx', 'PK', 'P1_Uebungspruefung_Tastenkombinationen.docx');
+    const practiceLink = 'a[href="P1.docx"]';
+    await expect(page.locator(practiceLink)).toHaveAttribute('download', 'P1_Uebungspruefung_Tastenkombinationen.docx');
+    await downloadFrom(page, practiceLink, 'docx', 'PK');
 
     for (let i = 1; i <= 7; i += 1) {
       const card = page.locator(`#module-a${i}`);
