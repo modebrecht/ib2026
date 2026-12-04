@@ -1,79 +1,129 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="de-CH">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tastenkombinationen | IB 2026</title>
+  <meta name="description" content="Tastenkombinationen für Klasse B25. Übungen A1–A8, Übungsprüfung und Informationen zur Fleissnote.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="favicon.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tastenkombinationen – animierter Kurs</title>
   <link rel="stylesheet" href="../tk/vendor/fonts.css">
-  <link rel="stylesheet" href="../tk/shared.css">
-  <style>
-    body{font-family:'Outfit',sans-serif;background:radial-gradient(circle at 12% 0,rgba(56,189,248,.10),transparent 32rem),radial-gradient(circle at 90% 18%,rgba(16,185,129,.055),transparent 28rem),var(--bg-dark);color:var(--text-main);min-height:100vh;overflow-x:hidden}
-    .overview{max-width:1080px;margin:0 auto;padding:1.5rem}.hero{padding:clamp(24px,5vw,42px);border-radius:26px;background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(7,16,31,.98));border:1px solid rgba(56,189,248,.22);box-shadow:0 24px 70px rgba(0,0,0,.24);text-align:center}.hero-kicker{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.17);color:#bae6fd;font-size:.76rem;font-weight:800}.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.04em;margin:.8rem 0 .55rem}.hero p{max-width:740px;margin:0 auto;color:var(--text-muted);font-size:1.05rem;line-height:1.6}
-    .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-    .fleiss-card{margin-top:18px;padding:20px;border-radius:22px;background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(7,16,31,.99));border:1px solid rgba(245,158,11,.22);box-shadow:0 16px 42px rgba(0,0,0,.16)}.fleiss-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.fleiss-card-badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#fbbf24;font-size:.72rem;font-weight:900}.fleiss-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;margin:0;color:#f8fafc}.fleiss-card p{margin:0;color:var(--text-muted);font-size:.92rem;line-height:1.55}.fleiss-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.fleiss-points span{padding:6px 9px;border-radius:9px;background:rgba(245,158,11,.055);border:1px solid rgba(245,158,11,.12);color:#fde68a;font-size:.78rem;font-weight:800}
-.module{position:relative;overflow:hidden;padding:20px;border-radius:22px;background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(7,16,31,.99));border:1px solid rgba(148,163,184,.15);box-shadow:0 16px 42px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:16px;min-height:238px;transition:.2s}.module:before{content:'';position:absolute;width:180px;height:180px;border-radius:50%;right:-95px;top:-100px;background:var(--glow);pointer-events:none}.module>*:not(.card-canvas){position:relative;z-index:2}.card-canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;z-index:1}.module-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.module-badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(var(--rgb),.09);border:1px solid rgba(var(--rgb),.2);color:var(--accent);font-size:.72rem;font-weight:900}.module h2{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;margin:0;color:#f8fafc}.module p{margin:0;color:var(--text-muted);font-size:.92rem;line-height:1.5}.module-tags{display:flex;flex-wrap:wrap;gap:6px}.module-tags span{padding:5px 7px;border-radius:8px;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.1);font-size:.72rem;color:#cbd5e1;font-weight:700}.module-action{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.module-meta{font-size:.78rem;color:#64748b;font-weight:700}.module-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:12px;text-decoration:none;font-weight:900;font-size:.88rem;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:var(--btn-text,#fff);box-shadow:0 8px 20px rgba(var(--rgb),.18);transition:transform .18s ease,box-shadow .18s ease}.module-btn:hover{transform:translateY(-2px)}.module-btn:active{transform:translateY(3px) scale(.97)!important;box-shadow:inset 0 3px 6px rgba(0,0,0,.42),0 2px 4px rgba(0,0,0,.22)!important;transition:transform .05s ease,box-shadow .05s ease!important}
-
-    .practice-card{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;border:1px solid rgba(56,189,248,.22);border-radius:22px;background:#0f172a;--accent:#2563eb;--accent-dark:#1d4ed8;--rgb:37,99,235}
-    .practice-title{display:flex;align-items:center;gap:10px;margin:0;font:700 1.15rem 'Space Grotesk',sans-serif}
-    @media(max-width:760px){.modules{grid-template-columns:1fr}}@media(max-width:480px){.overview{padding:1rem}.hero,.module{border-radius:18px}.module-action{align-items:stretch;flex-direction:column}.module-btn{width:100%}}
-    @media(prefers-reduced-motion:reduce){.card-canvas{display:none}.module,.module-btn{transition:none!important}}
-  </style>
+  <link rel="stylesheet" href="../assets/portal.css">
+  <link rel="stylesheet" href="overview.css">
 </head>
-<body>
-<header class="top-bar">
-  <div style="font-family:'Space Grotesk',sans-serif;font-weight:800">Informatik B25 · Tastenkombinationen</div>
-  <div class="xp-pill">⚡ XP: <span class="global-xp-val">0</span></div>
-</header>
-
-<main class="overview">
-  <section class="hero">
-    <span class="hero-kicker">Animierter Lernkurs</span>
-    <h1>Tastenkombinationen verstehen und anwenden</h1>
-    <p>Neue Kürzel werden nicht nur aufgelistet: Du siehst zuerst in kurzen SVG-Animationen, was sie tatsächlich bewirken. Danach übst du geführt, aus dem Gedächtnis und nutzt ein Merkblatt als Nachschlagewerk.</p>
-  </section>
-
-  <section class="modules">
-    <article class="module" id="module-a1" style="--accent:#38bdf8;--accent-dark:#2563eb;--rgb:56,189,248;--glow:rgba(56,189,248,.07)"><div class="module-head"><span class="module-badge">A1 · Quests 1–3</span></div><div><h2>Allgemeine Tastenkürzel</h2><p>14 wichtige Alltagskürzel mit kurzen Animationen und Übungen.</p></div><div class="module-tags"><span>14 Kürzel</span><span>Animationen</span><span>Memory</span></div><div class="module-action"><span class="module-meta">Ctrl + C, V, Z, F …</span><a href="A1.html" class="module-btn">A1 öffnen ➔</a></div></article>
-    <article class="module" id="module-a2" style="--accent:#f59e0b;--accent-dark:#d97706;--rgb:245,158,11;--glow:rgba(245,158,11,.07);--btn-text:#0f172a"><div class="module-head"><span class="module-badge">A2 · Quests 4–6</span></div><div><h2>Sonderzeichen mit AltGr</h2><p>10 AltGr-Sonderzeichen für Alltag, E-Mail und Code.</p></div><div class="module-tags"><span>10 Animationen</span><span>CH-Tastatur</span><span>AltGr</span></div><div class="module-action"><span class="module-meta">@ # € | \ [ ] { } °</span><a href="A2.html" class="module-btn">A2 öffnen ➔</a></div></article>
-    <article class="module" id="module-a3" style="--accent:#6366f1;--accent-dark:#4338ca;--rgb:99,102,241;--glow:rgba(99,102,241,.065)"><div class="module-head"><span class="module-badge">A3 · Quest 7</span></div><div><h2>Meine drei Tastenkürzel</h2><p>Merkblatt sichern und drei persönliche Tastenkürzel auswählen.</p></div><div class="module-tags"><span>Merkblatt</span><span>3 Kürzel</span><span>Reflexion</span></div><div class="module-action"><span class="module-meta">persönliche Auswahl</span><a href="A3.html" class="module-btn">A3 öffnen ➔</a></div></article>
-    <article class="module" id="module-a4" style="--accent:#06b6d4;--accent-dark:#0891b2;--rgb:6,182,212;--glow:rgba(6,182,212,.065)"><div class="module-head"><span class="module-badge">A4 · Quest 8</span></div><div><h2>Programme & Browser</h2><p>Programme & Browser: neue Kürzel lernen und zweimal anwenden.</p></div><div class="module-tags"><span>Quest 8</span><span>2 Durchgänge</span></div><div class="module-action"><span class="module-meta">Ctrl + T, L, Tab …</span><a href="A4.html" class="module-btn">A4 öffnen ➔</a></div></article>
-    <article class="module" id="module-a5" style="--accent:#3b82f6;--accent-dark:#1d4ed8;--rgb:59,130,246;--glow:rgba(59,130,246,.065)"><div class="module-head"><span class="module-badge">A5 · Quest 9</span></div><div><h2>Windows & Arbeitsalltag</h2><p>Windows-Kürzel für schnelleres Arbeiten im Alltag.</p></div><div class="module-tags"><span>Quest 9</span><span>2 Durchgänge</span></div><div class="module-action"><span class="module-meta">Win + V, Alt + F4 …</span><a href="A5.html" class="module-btn">A5 öffnen ➔</a></div></article>
-    <article class="module" id="module-a6" style="--accent:#10b981;--accent-dark:#047857;--rgb:16,185,129;--glow:rgba(16,185,129,.065)"><div class="module-head"><span class="module-badge">A6 · Quests 10–13</span></div><div><h2>Wiederholen & festigen</h2><p>Alle bisherigen Tastenkürzel gemischt wiederholen.</p></div><div class="module-tags"><span>Wiederholung</span><span>Q10–Q13</span><span>Gemischt</span></div><div class="module-action"><span class="module-meta">A1–A5 festigen</span><a href="A6.html" class="module-btn">A6 öffnen ➔</a></div></article>
-    <article class="module" id="module-a7" style="--accent:#8b5cf6;--accent-dark:#6d28d9;--rgb:139,92,246;--glow:rgba(139,92,246,.065)"><div class="module-head"><span class="module-badge">A7 · Quest 14</span></div><div><h2>Tastenkürzel trainieren</h2><p>Challenge, Fehlerjagd und Memory zum freien Training.</p></div><div class="module-tags"><span>Challenge</span><span>Fehlerjagd</span><span>Memory</span><span>Statistik</span></div><div class="module-action"><span class="module-meta">alle 3 Stationen je 1×</span><a href="A7.html" class="module-btn">A7 öffnen ➔</a></div></article>
-    <article class="module" id="module-a8" style="--accent:#f97316;--accent-dark:#c2410c;--rgb:249,115,22;--glow:rgba(249,115,22,.075)"><div class="module-head"><span class="module-badge">A8 · Transfer</span></div><div><h2>Shortcut Quest</h2><p>Wende den gesamten TK2-Stoff in einem RPG-System mit 30 abwechslungsreichen Bereichen an.</p></div><div class="module-tags"><span>30 Bereiche</span><span>Workflow Chains</span><span>RPG</span><span>Boss</span></div><div class="module-action"><span class="module-meta">Coins · Shop · Skills · Battles</span><a href="A8/" class="module-btn">A8 öffnen ➔</a></div></article>
-  </section>
-
-  <section class="practice-card" aria-labelledby="practice-title">
-    <h2 class="practice-title" id="practice-title"><span class="module-badge">P1</span> Übungsprüfung Tastenkombinationen</h2>
-    <a href="P1.docx" download="P1_Uebungspruefung_Tastenkombinationen.docx" class="module-btn" aria-label="Übungsprüfung als DOCX herunterladen">DOCX herunterladen</a>
-  </section>
-
-  <section class="fleiss-card" aria-label="Fleissnote">
-    <div class="fleiss-card-head"><div><span class="fleiss-card-badge">Fleissnote</span><h2>Abgabe bis <time datetime="2026-12-31T23:59:00+01:00" style="color:#fde68a;">31.12.2026, 23:59 Uhr</time></h2></div></div>
-    <p style="margin-bottom:10px;">Lege deine PDFs bis dahin in deinem persönlichen OneDrive-Ordner <strong style="color:#f8fafc;">IB</strong> ab.</p>
-    <ul style="margin:0;padding-left:20px;display:grid;gap:6px;color:var(--text-muted);font-size:.92rem;line-height:1.55;">
-      <li><strong style="color:#f8fafc;">1 Punkt</strong> pro Quest, deren Resultat in einem fristgerecht abgegebenen PDF steht.</li>
-      <li><strong style="color:#f8fafc;">Bis zu 1 Zusatzpunkt</strong> für die Genauigkeit. Bei 100 % erhältst du den ganzen Zusatzpunkt, sonst den entsprechenden Anteil.</li>
-      <li>Du darfst deine Resultate bis zum Abgabeschluss verbessern. Pro Quest zählt das <strong style="color:#f8fafc;">beste fristgerecht abgegebene Resultat</strong>.</li>
-    </ul>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(245,158,11,.16);display:grid;gap:3px;color:var(--text-muted);font-size:.86rem;">
-      <div><strong style="color:#fde68a;">Maximal 2 Punkte</strong> pro Quest</div>
-      <div>Q1–Q14 ergeben zusammen <strong style="color:#fde68a;">maximal 28 Punkte</strong>.</div>
-      <div style="margin-top:5px;color:#cbd5e1;">A8 ist ein Transfertraining ausserhalb der Wertung.</div>
+<body class="portal-page course-overview">
+  <a class="portal-skip" href="#aufgaben">Zu den Aufgaben</a>
+  <header class="portal-header">
+    <div class="portal-shell portal-header-inner">
+      <a class="portal-brand" href="../" aria-label="IB 2026 · Startseite">
+        <span class="portal-brand-mark" aria-hidden="true">IB</span>
+        <span>IB 2026</span>
+      </a>
+      <div class="course-xp">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8z"/></svg>
+        <span><span class="global-xp-val">0</span> XP</span>
+      </div>
     </div>
-  </section>
-</main>
+  </header>
 
-<script src="../tk/xp.js"></script>
-<script>
-(function(){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var TWO_PI=Math.PI*2,flow={from:Math.PI,to:Math.PI,start:performance.now(),duration:1500};
-  function shortestDelta(a,b){return Math.atan2(Math.sin(b-a),Math.cos(b-a));}function currentAngle(now){var t=Math.max(0,Math.min(1,(now-flow.start)/flow.duration)),eased=t*t*(3-2*t);return flow.from+shortestDelta(flow.from,flow.to)*eased;}function chooseDirection(){var now=performance.now(),angle=currentAngle(now),next=Math.random()*TWO_PI;if(Math.abs(shortestDelta(angle,next))<Math.PI/4)next=(next+Math.PI/2+Math.random()*Math.PI)%TWO_PI;flow.from=angle;flow.to=next;flow.start=now;}setInterval(chooseDirection,5000);
-  document.querySelectorAll('.module').forEach(function(card){var canvas=document.createElement('canvas');canvas.className='card-canvas';card.appendChild(canvas);var ctx=canvas.getContext('2d'),particles=[],hovered=false,raf=null,dpr=Math.min(window.devicePixelRatio||1,2),rgb=(getComputedStyle(card).getPropertyValue('--rgb')||'56,189,248').trim();function resize(){var r=card.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}function spawn(dir,w,h){var margin=14,x,y;if(Math.abs(dir.x)>=Math.abs(dir.y)){x=dir.x>0?-margin:w+margin;y=Math.random()*h;}else{y=dir.y>0?-margin:h+margin;x=Math.random()*w;}particles.push({x:x,y:y,s:1.15+Math.random()*2.1,r:1.8+Math.random()*2.8,a:.58+Math.random()*.34});}function draw(now){var w=canvas.width/dpr,h=canvas.height/dpr,angle=currentAngle(now||performance.now()),dir={x:Math.cos(angle),y:Math.sin(angle)};ctx.clearRect(0,0,w,h);if(hovered&&Math.random()<.52)spawn(dir,w,h);for(var i=particles.length-1;i>=0;i--){var p=particles[i];p.x+=dir.x*p.s;p.y+=dir.y*p.s;p.a-=.008;if(p.a<=0||p.x<-24||p.x>w+24||p.y<-24||p.y>h+24){particles.splice(i,1);continue;}ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TWO_PI);ctx.fillStyle='rgba('+rgb+','+p.a+')';ctx.shadowColor='rgba('+rgb+','+p.a+')';ctx.shadowBlur=10;ctx.fill();ctx.restore();}if(hovered||particles.length){raf=requestAnimationFrame(draw);}else{raf=null;ctx.clearRect(0,0,w,h);}}resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(card);else window.addEventListener('resize',resize);card.addEventListener('mouseenter',function(){hovered=true;if(!raf)raf=requestAnimationFrame(draw);});card.addEventListener('mouseleave',function(){hovered=false;});});
-})();
-</script>
+  <main class="portal-shell overview">
+    <section class="portal-hero course-hero" aria-labelledby="course-title">
+      <div class="course-keyboard" aria-hidden="true">
+        <div class="course-keyboard-row"><kbd>Ctrl</kbd><kbd>C</kbd></div>
+        <div class="course-keyboard-row"><kbd>Ctrl</kbd><kbd>V</kbd></div>
+      </div>
+      <div class="portal-hero-copy">
+        <div class="course-class">Klasse B25</div>
+        <h1 id="course-title">Tasten&shy;kombinationen</h1>
+        <p>Schau dir an, was ein Kürzel bewirkt. Übe mit und ohne Hilfe und nutze das Merkblatt zum Nachschlagen.</p>
+      </div>
+    </section>
+
+    <section class="course-section" id="aufgaben" aria-labelledby="assignments-title" tabindex="-1">
+      <h2 class="section-title" id="assignments-title">Aufgaben</h2>
+      <div class="modules">
+        <article class="module" id="module-a1">
+          <div class="module-head"><span class="module-number">A1</span><span class="module-meta">Quests 1–3</span></div>
+          <h3>Allgemeine Tastenkürzel</h3>
+          <p>14 Alltagskürzel mit kurzen Animationen, Übungen und einem Memory.</p>
+          <a href="A1.html" class="module-btn">A1 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a2">
+          <div class="module-head"><span class="module-number">A2</span><span class="module-meta">Quests 4–6</span></div>
+          <h3>Sonderzeichen mit AltGr</h3>
+          <p>10 Sonderzeichen für Alltag, E-Mail und Code auf der CH-Tastatur.</p>
+          <a href="A2.html" class="module-btn">A2 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a3">
+          <div class="module-head"><span class="module-number">A3</span><span class="module-meta">Quest 7</span></div>
+          <h3>Meine drei Tastenkürzel</h3>
+          <p>Speichere das Merkblatt und wähle drei Kürzel für deinen Alltag.</p>
+          <a href="A3.html" class="module-btn">A3 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a4">
+          <div class="module-head"><span class="module-number">A4</span><span class="module-meta">Quest 8</span></div>
+          <h3>Programme &amp; Browser</h3>
+          <p>Lerne neue Kürzel für Browser und Programme und wende sie zweimal an.</p>
+          <a href="A4.html" class="module-btn">A4 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a5">
+          <div class="module-head"><span class="module-number">A5</span><span class="module-meta">Quest 9</span></div>
+          <h3>Windows &amp; Arbeitsalltag</h3>
+          <p>Übe Kürzel wie Win + V und Alt + F4 in zwei Durchgängen.</p>
+          <a href="A5.html" class="module-btn">A5 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a6">
+          <div class="module-head"><span class="module-number">A6</span><span class="module-meta">Quests 10–13</span></div>
+          <h3>Wiederholen &amp; festigen</h3>
+          <p>Wiederhole die Tastenkürzel aus A1–A5 in gemischten Übungen.</p>
+          <a href="A6.html" class="module-btn">A6 öffnen</a>
+        </article>
+
+        <article class="module" id="module-a7">
+          <div class="module-head"><span class="module-number">A7</span><span class="module-meta">Quest 14</span></div>
+          <h3>Tastenkürzel trainieren</h3>
+          <p>Übe je einmal in der Challenge, der Fehlerjagd und dem Memory.</p>
+          <a href="A7.html" class="module-btn">A7 öffnen</a>
+        </article>
+
+        <article class="module transfer-module" id="module-a8">
+          <div class="module-head"><span class="module-number">A8</span><span class="module-meta">Transfer</span></div>
+          <h3>Shortcut Quest</h3>
+          <p>Setze deine Tastenkürzel in einem Rollenspiel mit 30 Bereichen ein.</p>
+          <a href="A8/" class="module-btn">A8 öffnen</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="course-materials">
+      <section class="practice-card" aria-labelledby="practice-title">
+        <span class="module-number" aria-hidden="true">P1</span>
+        <h2 id="practice-title">Übungsprüfung Tastenkombinationen</h2>
+        <a href="P1.docx" download="P1_Uebungspruefung_Tastenkombinationen.docx" class="module-btn" aria-label="Übungsprüfung als DOCX herunterladen">DOCX herunterladen</a>
+      </section>
+
+      <section class="fleiss-card" aria-labelledby="fleiss-title">
+        <h2 id="fleiss-title">Fleissnote</h2>
+        <p class="fleiss-deadline">Abgabe bis <time datetime="2026-12-31T23:59:00+01:00">31.12.2026, 23:59 Uhr</time></p>
+        <p>Lege deine PDFs bis dahin in deinem persönlichen OneDrive-Ordner <strong>IB</strong> ab.</p>
+        <ul>
+          <li><strong>1 Punkt</strong> pro Quest, deren Resultat in einem fristgerecht abgegebenen PDF steht.</li>
+          <li><strong>Bis zu 1 Zusatzpunkt</strong> für die Genauigkeit. Bei 100 % erhältst du den ganzen Zusatzpunkt, sonst den entsprechenden Anteil.</li>
+          <li>Du darfst deine Resultate bis zum Abgabeschluss verbessern. Pro Quest zählt das <strong>beste fristgerecht abgegebene Resultat</strong>.</li>
+        </ul>
+        <div class="fleiss-totals">
+          <p><strong>Maximal 2 Punkte</strong> pro Quest. Q1–Q14 ergeben zusammen <strong>maximal 28 Punkte</strong>.</p>
+          <p>Für A8 erhältst du einmalig <strong>1 Bonuspunkt</strong> für die Fleissnote. Damit sind insgesamt <strong>maximal 29 Punkte</strong> möglich.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../tk/xp.js"></script>
 </body>
 </html>

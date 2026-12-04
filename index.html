@@ -1,144 +1,119 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Informatische Bildung | 2026</title>
+  <meta name="description" content="Das Lernportal für Informatische Bildung an der GSU. Kurse, Aufgaben und Unterlagen für B24 und B25." />
   <!-- Erzwelt display typography; falls back gracefully without the remote font. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tk/vendor/fonts.css" />
+  <link rel="stylesheet" href="assets/portal.css" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="256x256" />
   <style>
     :root {
-      --bg: #f5f5f5;
-      --card: #ffffff;
-      --card-soft: #fafafa;
-      --line: #e5e5e5;
-      --text: #1f1f1f;
-      --muted: #616161;
+      --bg: #f2f5fb;
+      --card: #fff;
+      --card-soft: #f6f8fc;
+      --line: #dce4f0;
+      --text: #172844;
+      --muted: #485a76;
       --yellow: #f9c642;
-      --yellow-dark: #d59b00;
-      --blue: #2563eb;
-      --blue-soft: #eef4ff;
-      --selected: #e8f0fb;
-      --shadow: 0 2px 8px rgba(0,0,0,.04);
-      --shadow-strong: 0 10px 24px rgba(0,0,0,.08);
+      --yellow-dark: #93600c;
+      --blue: #254fc0;
+      --blue-soft: #edf2ff;
+      --focus: #2755db;
+      --selected: #e7efff;
+      --action: #274fc1;
+      --action-hover: #1f3e9b;
+      --violet: #603fab;
+      --violet-soft: #f1ebfd;
+      --teal: #187367;
+      --teal-soft: #e4f5f0;
+      --amber: #8c551b;
+      --amber-soft: #fff2db;
+      --success: #126947;
+      --success-soft: #e8f7ef;
+      --shadow: 0 2px 7px #14326d09;
+      --shadow-strong: 0 10px 28px #14326d18;
       --font-scale: 1;
-      
-      --google-red: #ea4335;
+
       --google-blue: #4285f4;
-      --google-green: #34a853;
-      --google-yellow: #fbbc05;
-      --ms-red: #f25022;
-      --ms-green: #7fba00;
       --ms-blue: #00a4ef;
-      --ms-yellow: #ffb900;
     }
 
     body[data-theme="dark"] {
-      --bg: #111418;
-      --card: #1a1f26;
-      --card-soft: #20262e;
-      --line: #303846;
-      --text: #f2f4f8;
-      --muted: #b4bdca;
+      color-scheme: dark;
+      --bg: #0c1527;
+      --card: #142139;
+      --card-soft: #101d33;
+      --line: #2a3b58;
+      --text: #f3f7ff;
+      --muted: #bbc9e0;
       --yellow: #f5c84f;
       --yellow-dark: #c89200;
-      --blue: #66a1ff;
-      --blue-soft: #23324e;
-      --selected: #22314b;
-      --shadow: 0 2px 12px rgba(0,0,0,.25);
-      --shadow-strong: 0 12px 28px rgba(0,0,0,.35);
+      --blue: #aac1ff;
+      --blue-soft: #1f3359;
+      --focus: #a7c1ff;
+      --selected: #243b64;
+      --action: #395cc9;
+      --action-hover: #2d4cac;
+      --violet: #d1b9ff;
+      --violet-soft: #30264b;
+      --teal: #89ddce;
+      --teal-soft: #183c42;
+      --amber: #ffcf8f;
+      --amber-soft: #3d301f;
+      --success: #a4e8c4;
+      --success-soft: #16392d;
+      --shadow: 0 2px 9px #03081130;
+      --shadow-strong: 0 12px 30px #03081155;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
-      transition: background .2s ease, color .2s ease;
-      min-height: 100vh;
     }
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
+    .home-hero h1 span { display: block; }
+
+    .home-hero .portal-hero-copy {
+      max-width: 38rem;
     }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      position: relative;
-    }
-
-    .site-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), #1d4ed8);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .brand-title {
-      font-size: calc(22px * var(--font-scale));
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-subtitle {
-      font-size: calc(13px * var(--font-scale));
-      color: var(--muted);
-      margin: 2px 0 0 0;
-    }
+    .portal-settings { position: relative; }
 
     .gear-btn {
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: 600 .92rem var(--portal-body);
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform .15s ease, background .2s ease, border-color .2s ease;
     }
 
-    .gear-btn:hover { transform: rotate(20deg); }
-
-    .gear-svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
+    .gear-btn:hover,
+    .gear-btn[aria-expanded="true"] {
+      background: var(--blue-soft);
+      color: var(--blue);
     }
 
     .settings-panel {
       position: absolute;
-      right: 0;
-      top: 52px;
-      width: 280px;
+      inset-block-start: calc(100% + 8px);
+      inset-inline-end: 0;
+      width: min(320px, calc(100vw - 2 * var(--portal-gutter)));
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -146,14 +121,17 @@
       padding: 16px;
       display: none;
       z-index: 20;
+      max-height: min(500px, 72vh);
+      overflow: auto;
+      overflow-wrap: anywhere;
     }
 
     .settings-panel.open { display: block; }
 
     .settings-title {
-      font-size: 13px;
+      font-size: .9rem;
       font-weight: 700;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: .05em;
@@ -168,8 +146,6 @@
       border-top: 1px solid var(--line);
     }
 
-    .settings-row:first-of-type { border-top: 0; }
-
     .settings-label {
       font-size: calc(15px * var(--font-scale));
       font-weight: 600;
@@ -183,6 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 8px;
     }
@@ -215,9 +192,11 @@
       border: none;
       color: var(--blue);
       cursor: pointer;
-      font-size: calc(12px * var(--font-scale));
-      padding: 0 8px;
-      text-decoration: none;
+      font-size: calc(14px * var(--font-scale));
+      margin-top: 8px;
+      padding: 4px 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       font-weight: 600;
       transition: color 0.2s ease;
     }
@@ -228,17 +207,28 @@
 
     .switch {
       position: relative;
+      flex: 0 0 50px;
       width: 50px;
       height: 28px;
       display: inline-block;
     }
 
-    .switch input { display: none; }
+    .switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .switch input:focus-visible + .slider {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
 
     .slider {
       position: absolute;
       inset: 0;
-      background: #b8b8b8;
+      background: #7787a0;
       border-radius: 999px;
       cursor: pointer;
       transition: .2s ease;
@@ -258,201 +248,244 @@
     }
 
     .switch input:checked + .slider {
-      background: var(--blue);
+      background: var(--action);
     }
 
     .switch input:checked + .slider::before {
       transform: translateX(22px);
     }
 
-    /* Grid Layout for Classes */
-    .columns-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
+    .course-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: clamp(22px, 4vw, 36px) 0 14px;
     }
-    .columns-grid.single-col {
-      grid-template-columns: minmax(0, calc((100% - 20px) / 2));
-      justify-content: center;
-    }
-    .hidden-col {
-      display: none !important;
+
+    .course-toolbar h2 {
+      margin: 0;
+      font: 700 1.65rem / 1.15 var(--portal-heading);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
     }
 
     .class-filter-buttons {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
-      margin-left: auto;
-      background: #f1f5f9;
+      max-width: 100%;
       padding: 4px;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+      background: var(--card);
     }
-    body[data-theme="dark"] .class-filter-buttons {
-      background: rgba(30, 41, 59, 0.8);
-      border-color: #334155;
-      box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.2);
-    }
+
     .filter-btn {
-      background: transparent;
-      color: #475569;
-      border: none;
-      padding: 6px 12px;
+      min-width: 48px;
+      min-height: 40px;
+      padding: 5px 13px;
+      border: 0;
       border-radius: 8px;
-      font-size: calc(13px * var(--font-scale));
-      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      font: 600 .93rem var(--portal-body);
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-      white-space: nowrap;
     }
-    body[data-theme="dark"] .filter-btn {
-      color: #94a3b8;
-    }
-    .filter-btn:hover:not(.active) {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    body[data-theme="dark"] .filter-btn:hover:not(.active) {
-      background: #334155;
-      color: #e2e8f0;
-    }
+
+    .filter-btn:hover { background: var(--card-soft); }
+
     .filter-btn.active {
-      background: var(--blue);
-      color: white;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      cursor: default;
-    }
-    body[data-theme="dark"] .filter-btn.active {
-      color: white;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-    }
-
-    .column-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--line);
-    }
-
-    .class-badge {
-      background: #e0eafe;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      font-size: calc(13px * var(--font-scale));
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.1);
-    }
-
-    body[data-theme="dark"] .class-badge {
       background: var(--blue-soft);
       color: var(--blue);
-      border: 1px solid rgba(102, 161, 255, 0.35);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: inset 0 0 0 1px currentColor;
     }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+      gap: 20px clamp(18px, 2.4vw, 28px);
+      align-items: start;
+    }
+
+    .columns-grid.single-col {
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .hidden-col { display: none !important; }
+    .columns-grid section { min-width: 0; }
+
+    .column-header {
+      padding: 5px 0 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--blue);
+    }
+
+    #col-b25 .column-header { color: var(--violet); }
 
     .column-title {
-      font-size: calc(18px * var(--font-scale));
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0;
+      color: inherit;
+      font: 700 1.06rem var(--portal-heading);
     }
 
-    /* Kachel / Tile Styles */
+    .column-title::before {
+      content: "";
+      width: 3px;
+      height: 1em;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
     .kachel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      --tile-text: var(--blue);
+      --tile-bg: var(--blue-soft);
+
+      margin-bottom: 10px;
       overflow: hidden;
-      transition: box-shadow .2s ease, border-color .2s ease;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--card);
+      box-shadow: var(--shadow);
     }
 
-    .kachel:hover {
-      box-shadow: var(--shadow-strong);
-      border-color: rgba(37, 99, 235, 0.3);
+    #kiKachel {
+      --tile-text: var(--violet);
+      --tile-bg: var(--violet-soft);
     }
+
+    #vortragKachel,
+    #boKachel {
+      --tile-text: var(--teal);
+      --tile-bg: var(--teal-soft);
+    }
+
+    #fleissnoteKachel {
+      --tile-text: var(--amber);
+      --tile-bg: var(--amber-soft);
+    }
+
+    #accountsKachel {
+      --tile-text: var(--muted);
+      --tile-bg: var(--card-soft);
+      margin-bottom: 14px;
+    }
+
+    #accountsKachel .kachel-header {
+      min-height: 54px;
+      padding-block: 8px;
+    }
+
+    #accountsKachel .kachel-icon {
+      flex-basis: 36px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .kachel-heading { margin: 0; }
 
     .kachel-header {
-      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
+      gap: 10px;
+      width: 100%;
+      min-height: 76px;
+      padding: 13px 15px;
+      border: 0;
       background: var(--card);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
     }
+
+    .kachel-header:hover { background: var(--card-soft); }
+
+    .kachel-header:focus-visible { outline-offset: -4px; }
 
     .kachel-title-wrap {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .kachel-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--card-soft);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--blue);
-      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--tile-bg);
+      color: var(--tile-text);
     }
 
     .kachel-title {
-      font-size: calc(17px * var(--font-scale));
-      font-weight: 700;
+      display: block;
       margin: 0;
       color: var(--text);
+      font: 700 1.16rem / 1.23 var(--portal-heading);
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
     }
 
     .kachel-subtitle {
-      font-size: calc(13px * var(--font-scale));
+      display: block;
+      margin-top: 3px;
       color: var(--muted);
-      margin: 2px 0 0 0;
+      font: 400 .94rem / 1.25 var(--portal-body);
+      overflow-wrap: anywhere;
     }
 
     .toggle-arrow {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--card-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      flex: 0 0 32px;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
       color: var(--muted);
-      transition: transform .25s ease;
-      flex-shrink: 0;
     }
 
-    .kachel.open .toggle-arrow {
-      transform: rotate(180deg);
-      color: var(--blue);
-      background: var(--blue-soft);
+    .toggle-arrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: -3px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .kachel.open .toggle-arrow,
+    .ki-kachel[open] .toggle-arrow {
+      background: var(--tile-bg);
+      color: var(--tile-text);
+    }
+
+    .kachel.open .toggle-arrow::before,
+    .ki-kachel[open] .toggle-arrow::before {
+      margin-top: 4px;
+      transform: rotate(225deg);
     }
 
     .ki-kachel summary { list-style: none; }
     .ki-kachel summary::-webkit-details-marker { display: none; }
-    .ki-kachel[open] .toggle-arrow {
-      transform: rotate(180deg);
-      color: var(--blue);
-      background: var(--blue-soft);
-    }
     .ki-kachel[open] .kachel-body { display: block; }
     .ki-kachel .unterkacheln { gap: 8px; }
+
     .ki-kachel .ki-link {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       gap: 10px;
       min-height: 44px;
@@ -460,31 +493,33 @@
       color: var(--text);
       text-decoration: none;
       font-size: calc(15px * var(--font-scale));
-      font-weight: 700;
+      font-weight: 600;
       overflow-wrap: anywhere;
     }
-    .ki-kachel .ki-link:hover { background: var(--blue-soft); }
-    .ki-kachel :focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+
+    .ki-kachel .ki-link:hover { border-color: var(--violet); }
+
+    .ki-kachel .ki-link:hover span:last-child { text-decoration: underline; }
+
     .ki-kachel .ki-step {
       display: grid;
       place-items: center;
       min-width: 28px;
       min-height: 28px;
       border-radius: 8px;
-      background: var(--blue-soft);
-      color: var(--text);
+      background: var(--violet-soft);
+      color: var(--violet);
     }
 
     .kachel-body {
       display: none;
-      padding: 0 20px 20px;
+      padding: 0 clamp(10px, 2vw, 16px) 14px;
       border-top: 1px solid var(--line);
       background: var(--card-soft);
+      overflow-wrap: anywhere;
     }
 
-    .kachel.open .kachel-body {
-      display: block;
-    }
+    .kachel.open .kachel-body { display: block; }
 
     /* Sub-tiles / Unterkacheln */
     .unterkacheln {
@@ -541,7 +576,7 @@
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      background: var(--blue);
+      background: var(--action);
       color: white;
       text-decoration: none;
       transition: all .18s cubic-bezier(0.4, 0, 0.2, 1);
@@ -550,8 +585,8 @@
     }
 
     .btn-link:hover {
-      background: #1d4ed8;
-      transform: translateY(-2px) scale(1.05);
+      background: var(--action-hover);
+      transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(37,99,235,.35);
     }
 
@@ -598,18 +633,87 @@
       white-space: nowrap;
     }
 
-    /* Premium hardware task list */
-    .hw-task-list{gap:10px;margin-top:12px}
-    .hw-task-list .task-card{position:relative;overflow:hidden;isolation:isolate;min-height:66px;padding:10px 12px 10px 14px;border-radius:22px;background:linear-gradient(135deg,var(--card),var(--card-soft));border:1px solid var(--line);box-shadow:0 9px 24px rgba(15,23,42,.06);cursor:pointer;transition:transform .22s cubic-bezier(.2,.9,.2,1),border-color .22s ease,box-shadow .22s ease;animation:taskCardIn .46s cubic-bezier(.2,.9,.2,1) both}
-    .hw-task-list .task-card>div{position:relative;z-index:2;width:100%}
-    .hw-task-list .task-card::before{content:"";position:absolute;inset:0 0 0 48%;z-index:0;background:linear-gradient(90deg,rgba(16,185,129,0),rgba(16,185,129,.08) 22%,rgba(16,185,129,.18));opacity:0;transform:scaleX(0);transform-origin:right center}
-    .hw-task-list .task-card::after{content:"";position:absolute;width:115px;height:115px;border-radius:50%;right:-72px;top:-72px;background:rgba(0,120,212,.075);z-index:0;transition:transform .35s ease,opacity .35s ease}
-    .hw-task-list .task-card:hover,.hw-task-list .task-card:focus-visible{transform:translateY(-2px);border-color:rgba(0,120,212,.40);box-shadow:0 16px 34px rgba(15,23,42,.105);outline:none}
-    .hw-task-list .task-card:hover::after{transform:scale(1.38)}
-    .hw-task-list .unterkachel-title{font-size:calc(15px * var(--font-scale));line-height:1.18;gap:0;flex:1;min-width:0}
-    .hw-task-list .unterkachel-title .task-number{display:inline-flex;width:54px;height:42px;border-radius:15px;align-items:center;justify-content:center;flex:0 0 auto;color:#fff;background:linear-gradient(135deg,#0078d4,#2563eb);border:0;box-shadow:0 9px 19px rgba(0,120,212,.22);font-size:calc(13px * var(--font-scale));font-weight:950;letter-spacing:-.02em}
-    .hw-task-list .unterkachel-title .task-name{display:inline!important;width:auto!important;height:auto!important;min-width:0;border:0!important;border-left:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;justify-content:flex-start!important;margin-left:13px;padding-left:14px;font-size:inherit!important;color:var(--text);white-space:normal}
-    .hw-task-list .btn-link{width:auto;height:42px;padding:0 14px;border-radius:15px;gap:8px;font-size:calc(11px * var(--font-scale));font-weight:850;background:linear-gradient(135deg,#0078d4,#2563eb);box-shadow:0 9px 19px rgba(37,99,235,.20)}
+    /* Hardware assignment rows */
+    .hw-task-list {
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hw-task-list .task-card {
+      position: relative;
+      min-height: 56px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .hw-task-list .task-card:not(.erzwelt-link):hover,
+    .hw-task-list .task-card:not(.erzwelt-link):focus-within {
+      border-color: var(--blue);
+    }
+
+    .hw-task-list .task-card > div {
+      flex-wrap: wrap;
+    }
+
+    .hw-task-list .task-card > div > div {
+      flex: 1 1 11rem;
+      min-width: 0;
+    }
+
+    .hw-task-list .unterkachel-title {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .hw-task-list .unterkachel-title .task-number {
+      width: auto;
+      min-width: 42px;
+      height: auto;
+      min-height: 36px;
+      padding: 2px 7px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 0;
+      box-shadow: none;
+      font: 700 .93rem var(--portal-heading);
+    }
+
+    .hw-task-list .unterkachel-title .task-name {
+      display: inline;
+      flex: 1 1 auto;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      font-size: inherit;
+    }
+
+    .hw-task-list .btn-link {
+      gap: 6px;
+      width: auto;
+      min-height: 40px;
+      height: auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: .875rem;
+      font-weight: 700;
+    }
+
+    .hw-task-list .btn-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+    }
+
+    .hw-task-list .btn-link:hover,
+    .hw-task-list .btn-link:focus-visible { transform: none; }
+
     /* ERZWELT | Playful map-and-paper style matched to the real game palette.
        This block is strictly scoped to the Erzwelt tile and dialog. */
     /* Erzwelt tile: the content and the map occupy separate grid cells.
@@ -920,19 +1024,46 @@
     }
     @media (max-height: 620px) { .erzwelt-stage { height: 152px; } }
     @media (prefers-reduced-motion: reduce) { .erzwelt-vessel { animation: none; } }
-        .hw-task-list .task-card.task-done{border-color:rgba(16,185,129,.34);box-shadow:0 10px 26px rgba(16,185,129,.08)}
-    .hw-task-list .task-card.task-done::before{opacity:1;animation:completionSweep .7s cubic-bezier(.2,.9,.2,1) both}
-    .hw-task-list .task-card.task-done::after{background:rgba(16,185,129,.11)}
-    .hw-task-list .task-card.task-done .task-number{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 9px 20px rgba(16,185,129,.23)}
-    .hw-task-list .task-card.task-done .task-name{border-left-color:rgba(16,185,129,.32)!important}
-    .hw-task-list .task-card.task-done .btn-link{background:linear-gradient(135deg,#059669,#10b981)!important;box-shadow:0 9px 20px rgba(16,185,129,.22)!important}
-    .hw-task-list .task-check{font-size:18px;font-weight:950;line-height:1;animation:checkPop .42s cubic-bezier(.2,1.3,.3,1) both}
-    a.btn-link:empty{display:none!important}
-    .silent-card-link{cursor:pointer}
-    .hw-task-list .task-card:nth-child(2){animation-delay:.035s}.hw-task-list .task-card:nth-child(3){animation-delay:.07s}.hw-task-list .task-card:nth-child(4){animation-delay:.105s}.hw-task-list .task-card:nth-child(5){animation-delay:.14s}.hw-task-list .task-card:nth-child(6){animation-delay:.175s}.hw-task-list .task-card:nth-child(7){animation-delay:.21s}.hw-task-list .task-card:nth-child(8){animation-delay:.245s}.hw-task-list .task-card:nth-child(9){animation-delay:.28s}.hw-task-list .task-card:nth-child(10){animation-delay:.315s}.hw-task-list .task-card:nth-child(11){animation-delay:.35s}.hw-task-list .task-card:nth-child(12){animation-delay:.385s}.hw-task-list .task-card:nth-child(13){animation-delay:.42s}.hw-task-list .task-card:nth-child(14){animation-delay:.455s}
-    @keyframes taskCardIn{from{opacity:0;transform:translateY(12px) scale(.988)}to{opacity:1;transform:none}}@keyframes completionSweep{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}@keyframes checkPop{from{opacity:0;transform:scale(.4) rotate(-18deg)}to{opacity:1;transform:none}}
-    @media(max-width:560px){.hw-task-list .task-card{min-height:60px;padding:9px 10px;border-radius:19px}.hw-task-list .btn-link{min-width:62px;height:40px;padding:0 11px;border-radius:14px}.hw-task-list .unterkachel-title .task-number{width:46px;height:38px;border-radius:13px}.hw-task-list .unterkachel-title .task-name{margin-left:10px;padding-left:11px}.hw-task-list .task-card::before{inset:0 0 0 44%}}
-    @media(prefers-reduced-motion:reduce){.hw-task-list .task-card,.hw-task-list .task-card::before,.hw-task-list .task-check{animation:none!important;transition:none!important}}
+    .hw-task-list .task-card.task-done {
+      border-color: var(--success);
+    }
+
+    .hw-task-list .task-card.task-done .task-number,
+    .hw-task-list .task-card .btn-link.btn-done {
+      background: var(--success-soft);
+      color: var(--success);
+      box-shadow: none;
+    }
+
+    .hw-task-list .task-card .btn-link.btn-done:hover {
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    .hw-task-list .task-check { font-size: 1.1em; }
+
+    a.btn-link:empty { display: none; }
+
+    .silent-card-link { cursor: pointer; }
+
+    .silent-card-link:hover {
+      border-color: var(--blue);
+    }
+
+    .course-entry {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 14px;
+      color: var(--blue);
+      font-size: 1rem;
+      font-weight: 650;
+      text-underline-offset: .18em;
+    }
+
+    .course-entry:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
 
     /* OneDrive Folder Preview (from i.html) */
     .path {
@@ -953,7 +1084,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: 36px 1fr auto;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
       align-items: center;
       min-height: 42px;
       padding: 0 12px;
@@ -1004,9 +1135,9 @@
     /* ACCOUNTS Graphic */
     .accounts-graphic {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .account-card {
@@ -1130,147 +1261,177 @@
       margin-top: 2px;
     }
 
-    @media (max-width: 768px) {
-      .columns-grid,
-      .columns-grid.single-col { grid-template-columns: 1fr; }
-      .columns-grid.single-col { justify-content: stretch; }
-      .accounts-graphic { grid-template-columns: 1fr; }
-    }
-
     .site-footer {
-      margin-top: 60px;
-      padding: 32px 20px 48px 20px;
+      margin-top: 34px;
+      padding: 20px 0 28px;
       border-top: 1px solid var(--line);
-      text-align: center;
     }
 
-    .footer-container {
+    .footer-container,
+    .footer-links {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 8px 16px;
     }
+
+    .footer-container { justify-content: space-between; }
+
+    .footer-links { column-gap: 8px; }
 
     .copyright {
-      font-size: calc(13px * var(--font-scale));
+      font-size: .94rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.3px;
     }
 
     .footer-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: calc(13px * var(--font-scale));
+      min-height: 44px;
+      padding: 6px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--blue-soft);
+      font-size: .94rem;
       font-weight: 600;
       color: var(--blue);
       text-decoration: none;
-      padding: 6px 16px;
-      border-radius: 20px;
-      background: var(--blue-soft);
-      border: 1px solid rgba(0, 120, 212, 0.15);
-      transition: all 0.2s ease;
     }
 
     .footer-link:hover {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.25);
+      border-color: var(--action);
+      background: var(--action);
+      color: #fff;
+    }
+
+    @media (max-width: 650px) {
+      .home-hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(90deg, #132b54c7 14%, #132b548c 67%, #0b1b3b18);
+        pointer-events: none;
+      }
+
+      .columns-grid { grid-template-columns: minmax(0, 1fr); }
+
+      .kachel-header { padding-inline: 12px; }
+    }
+
+    @media (max-width: 450px) {
+      .gear-btn span { display: none; }
+
+      .gear-btn { min-width: 44px; }
+
+      .settings-row { flex-wrap: wrap; }
+
+      .settings-label { overflow-wrap: anywhere; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gear-btn, .slider, .slider::before, .btn-link, .account-card, .badge-link {
+        transition: none;
+      }
     }
   </style>
 </head>
-<body data-theme="light">
-  <main>
-    <!-- Topbar & Settings -->
-    <div class="topbar">
-      <div class="site-brand">
-        <div class="brand-icon">IB</div>
-        <div>
-          <h1 class="brand-title">Informatische Bildung</h1>
-        </div>
+<body class="portal-page" data-theme="light">
+  <a class="portal-skip" href="#unterricht">Zum Unterricht</a>
+  <header class="portal-header">
+    <div class="portal-shell portal-header-inner">
+      <div class="portal-brand">
+        <span class="portal-brand-mark" aria-hidden="true">IB</span>
+        <span>IB 2026</span>
       </div>
+      <div class="portal-settings">
+        <button type="button" class="gear-btn" id="gearBtn" aria-label="Einstellungen" aria-expanded="false" aria-controls="settingsPanel">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0l.06.06a2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Einstellungen</span>
+        </button>
 
-      <button class="gear-btn" id="gearBtn" aria-label="Einstellungen öffnen" title="Einstellungen">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0l.06.06a2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
+        <div class="settings-panel" id="settingsPanel">
+          <p class="settings-title">Einstellungen</p>
 
-      <div class="settings-panel" id="settingsPanel">
-        <p class="settings-title">Einstellungen</p>
-
-        <div class="settings-row">
-          <span class="settings-label">Dunkles Design</span>
-          <label class="switch">
-            <input type="checkbox" id="themeToggle" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="settings-row font-size-row">
-          <label class="settings-label">Klassen-Ansicht</label>
-          <div class="class-filter-buttons">
-            <button class="filter-btn active" data-val="all">Alle</button>
-            <button class="filter-btn" data-val="b24">B24</button>
-            <button class="filter-btn" data-val="b25">B25</button>
+          <div class="settings-row">
+            <label class="settings-label" for="themeToggle">Dunkles Design</label>
+            <label class="switch">
+              <input type="checkbox" id="themeToggle" />
+              <span class="slider"></span>
+            </label>
           </div>
-        </div>
 
-        <div class="settings-row font-size-row">
-          <div class="font-size-heading">
-            <label class="settings-label" for="fontSizeRange">Schriftgrösse</label>
-            <output class="font-size-value" id="fontSizeValue" for="fontSizeRange">100%</output>
+          <div class="settings-row font-size-row">
+            <div class="font-size-heading">
+              <label class="settings-label" for="fontSizeRange">Schriftgrösse</label>
+              <output class="font-size-value" id="fontSizeValue" for="fontSizeRange">100%</output>
+            </div>
+            <input class="font-size-range" id="fontSizeRange" type="range" min="80" max="250" value="100" step="5" />
+            <div class="font-size-limits" aria-hidden="true">
+              <span>80%</span>
+              <span>250%</span>
+            </div>
+            <button type="button" id="resetFontSizeBtn" class="reset-font-btn" aria-label="Schriftgrösse auf 100% zurücksetzen">Zurücksetzen</button>
           </div>
-          <input class="font-size-range" id="fontSizeRange" type="range" min="80" max="250" value="100" step="5" />
-          <div class="font-size-limits">
-            <span aria-hidden="true">80%</span>
-            <button type="button" id="resetFontSizeBtn" class="reset-font-btn" aria-label="Schriftgrösse auf 100% zurücksetzen">Reset</button>
-            <span aria-hidden="true">250%</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 8px; text-align: center;">
-          <span style="font-size: 9px; color: var(--muted); opacity: 0.18; font-family: monospace; letter-spacing: 0.8px; user-select: none;">IB-U V2.0.1</span>
         </div>
       </div>
     </div>
+  </header>
 
-    <!-- Main Content: Two Columns -->
+  <main class="portal-shell">
+    <section class="portal-hero home-hero" aria-labelledby="portal-title">
+      <img class="portal-hero-art" src="assets/ib2026-abstract.webp" alt="" width="1279" height="720" fetchpriority="high" />
+      <div class="portal-hero-copy">
+        <h1 id="portal-title"><span>Informatische</span> <span>Bildung</span></h1>
+      </div>
+    </section>
+
+    <div class="course-toolbar" id="unterricht" tabindex="-1">
+      <h2>Unterricht</h2>
+      <div class="class-filter-buttons" role="group" aria-label="Klasse anzeigen">
+        <button type="button" class="filter-btn active" data-val="all" aria-pressed="true" aria-controls="col-b24 col-b25">Alle</button>
+        <button type="button" class="filter-btn" data-val="b24" aria-pressed="false" aria-controls="col-b24">B24</button>
+        <button type="button" class="filter-btn" data-val="b25" aria-pressed="false" aria-controls="col-b25">B25</button>
+      </div>
+    </div>
+
     <div class="columns-grid">
       
       <!-- LEFT COLUMN: B24 -->
-      <section aria-label="Klasse B24" id="col-b24">
+      <section aria-labelledby="class-title-b24" id="col-b24">
         <div class="column-header">
-          <span class="class-badge">B24</span>
-          <h2 class="column-title">Klasse B24</h2>
+          <h3 id="class-title-b24" class="column-title">Klasse B24</h3>
         </div>
 
         <!-- Tile 1: IT Hardware -->
         <div class="kachel" id="hwKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title">IT Hardware</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
+          <h4 class="kachel-heading">
+            <button type="button" class="kachel-header" aria-controls="hwKachelContent" aria-expanded="false">
+              <span class="kachel-title-wrap">
+                <span class="kachel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </span>
+                <span>
+                  <span class="kachel-title">IT Hardware</span>
+                  <span class="kachel-subtitle">Aufgaben A1–A14 und Übungsprüfung</span>
+                </span>
+              </span>
+              <span class="toggle-arrow" aria-hidden="true"></span>
+            </button>
+          </h4>
 
-          <div class="kachel-body">
+          <div class="kachel-body" id="hwKachelContent">
             <div class="unterkacheln hw-task-list">
               <!-- Unterkachel: A1 IT-Hardware Memory -->
               <div class="unterkachel task-card">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A1" style="margin-bottom: 2px;">
-                       <span class="task-number">A1</span><span class="task-name">IT-Hardware Memory</span>
+                       <span class="task-number">A1</span> <span class="task-name">IT-Hardware Memory</span>
                     </h4>
                   </div>
-                  <a href="hw/A1.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A1.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A1">Öffnen</a>
                 </div>
               </div>
 
@@ -1279,10 +1440,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A2" style="margin-bottom: 2px;">
-                       <span class="task-number">A2</span><span class="task-name">Das EVA-Prinzip</span>
+                       <span class="task-number">A2</span> <span class="task-name">Das EVA-Prinzip</span>
                     </h4>
                   </div>
-                  <a href="hw/A2.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A2.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A2">Öffnen</a>
                 </div>
               </div>
 
@@ -1291,10 +1452,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A3" style="margin-bottom: 2px;">
-                       <span class="task-number">A3</span><span class="task-name">Computeraufbau</span>
+                       <span class="task-number">A3</span> <span class="task-name">Computeraufbau</span>
                     </h4>
                   </div>
-                  <a href="hw/A3.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A3.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A3">Öffnen</a>
                 </div>
               </div>
 
@@ -1303,10 +1464,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A4" style="margin-bottom: 2px;">
-                       <span class="task-number">A4</span><span class="task-name">Anschlüsse &amp; PC-Kabel</span>
+                       <span class="task-number">A4</span> <span class="task-name">Anschlüsse &amp; PC-Kabel</span>
                     </h4>
                   </div>
-                  <a href="hw/A4.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A4.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A4">Öffnen</a>
                 </div>
               </div>
 
@@ -1315,10 +1476,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A5" style="margin-bottom: 2px;">
-                       <span class="task-number">A5</span><span class="task-name">Schnittstellen &amp; PC-Kabel</span>
+                       <span class="task-number">A5</span> <span class="task-name">Schnittstellen &amp; PC-Kabel</span>
                     </h4>
                   </div>
-                  <a href="hw/A5.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A5.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A5">Öffnen</a>
                 </div>
               </div>
 
@@ -1327,10 +1488,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A6" style="margin-bottom: 2px;">
-                       <span class="task-number">A6</span><span class="task-name">Mainboard-Anschlüsse</span>
+                       <span class="task-number">A6</span> <span class="task-name">Mainboard-Anschlüsse</span>
                     </h4>
                   </div>
-                  <a href="hw/A6.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A6.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A6">Öffnen</a>
                 </div>
               </div>
 
@@ -1339,10 +1500,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A7" style="margin-bottom: 2px;">
-                       <span class="task-number">A7</span><span class="task-name">TROUBLESHOOTER</span>
+                       <span class="task-number">A7</span> <span class="task-name">TROUBLESHOOTER</span>
                     </h4>
                   </div>
-                  <a href="hw/A7.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A7.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A7">Öffnen</a>
                 </div>
               </div>
 
@@ -1351,10 +1512,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A8" style="margin-bottom: 2px;">
-                       <span class="task-number">A8</span><span class="task-name">EVA-Repetition</span>
+                       <span class="task-number">A8</span> <span class="task-name">EVA-Repetition</span>
                     </h4>
                   </div>
-                  <a href="hw/A8.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A8.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A8">Öffnen</a>
                 </div>
               </div>
 
@@ -1363,10 +1524,10 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <div>
                     <h4 class="unterkachel-title" id="title-A9" style="margin-bottom: 2px;">
-                       <span class="task-number">A9</span><span class="task-name">EVA-Szenarien</span>
+                       <span class="task-number">A9</span> <span class="task-name">EVA-Szenarien</span>
                     </h4>
                   </div>
-                  <a href="hw/A9.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+                  <a href="hw/A9.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A9">Öffnen</a>
                 </div>
               </div>
 
@@ -1375,10 +1536,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-A10" style="margin-bottom: 2px;">
-             <span class="task-number">A10</span><span class="task-name">RAM, HDD oder SSD?</span>
+             <span class="task-number">A10</span> <span class="task-name">RAM, HDD oder SSD?</span>
           </h4>
         </div>
-        <a href="hw/A10.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+        <a href="hw/A10.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A10">Öffnen</a>
       </div>
     </div>
 
@@ -1387,10 +1548,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-A11" style="margin-bottom: 2px;">
-             <span class="task-number">A11</span><span class="task-name">Kaufberatung im Tech Shop</span>
+             <span class="task-number">A11</span> <span class="task-name">Kaufberatung im Tech Shop</span>
           </h4>
         </div>
-        <a href="hw/A11.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+        <a href="hw/A11.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A11">Öffnen</a>
       </div>
     </div>
 
@@ -1399,10 +1560,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-A12" style="margin-bottom: 2px;">
-             <span class="task-number">A12</span><span class="task-name">Schnittstellen sortieren</span>
+             <span class="task-number">A12</span> <span class="task-name">Schnittstellen sortieren</span>
           </h4>
         </div>
-        <a href="hw/A12.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+        <a href="hw/A12.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A12">Öffnen</a>
       </div>
     </div>
 
@@ -1411,10 +1572,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-A13" style="margin-bottom: 2px;">
-             <span class="task-number">A13</span><span class="task-name">Grüne IT &amp; Nachhaltigkeit</span>
+             <span class="task-number">A13</span> <span class="task-name">Grüne IT &amp; Nachhaltigkeit</span>
           </h4>
         </div>
-        <a href="hw/A13.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+        <a href="hw/A13.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A13">Öffnen</a>
       </div>
     </div>
 
@@ -1423,10 +1584,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-A14" style="margin-bottom: 2px;">
-             <span class="task-number">A14</span><span class="task-name">Green-IT-Challenge</span>
+             <span class="task-number">A14</span> <span class="task-name">Green-IT-Challenge</span>
           </h4>
         </div>
-        <a href="hw/A14.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen"></a>
+        <a href="hw/A14.html" target="_blank" rel="noopener" class="btn-link" title="In neuem Tab öffnen" aria-labelledby="title-A14">Öffnen</a>
       </div>
     </div>
 
@@ -1435,10 +1596,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-P1" style="margin-bottom: 2px;">
-             <span class="task-number">P1</span><span class="task-name">Übungsprüfung Hardware</span>
+             <span class="task-number">P1</span> <span class="task-name">Übungsprüfung Hardware</span>
           </h4>
         </div>
-        <a href="hw/P1.docx" download="P1_Uebungspruefung_Hardware.docx" class="btn-link" title="Übungsprüfung herunterladen" aria-label="Übungsprüfung als DOCX herunterladen"><span class="btn-status-text">DOCX ↓</span></a>
+        <a href="hw/P1.docx" download="P1_Uebungspruefung_Hardware.docx" class="btn-link" title="Übungsprüfung herunterladen" aria-label="Übungsprüfung als DOCX herunterladen"><span class="btn-status-text">DOCX</span></a>
       </div>
     </div>
     
@@ -1447,10 +1608,10 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h4 class="unterkachel-title" id="title-P1L" style="margin-bottom: 2px;">
-            <span class="task-number">P1L</span><span class="task-name">Lösungsblatt Übungsprüfung Hardware</span>
+            <span class="task-number">P1L</span> <span class="task-name">Lösungsblatt Übungsprüfung Hardware</span>
           </h4>
         </div>
-        <button type="button" id="p1lAccessButton" class="btn-link" title="Lösungsblatt freigeben" aria-haspopup="dialog" aria-controls="p1lAccessDialog" aria-label="Lösungsblatt P1L freigeben"><span class="btn-status-text">Öffnen ↗</span></button>
+        <button type="button" id="p1lAccessButton" class="btn-link" title="Lösungsblatt freigeben" aria-haspopup="dialog" aria-controls="p1lAccessDialog" aria-label="Lösungsblatt P1L freigeben"><span class="btn-status-text">Öffnen</span></button>
       </div>
     </div>
 
@@ -1527,19 +1688,22 @@
 
                 <!-- Tile 2: Vortrag & Präsentation -->
         <div class="kachel" id="vortragKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title">Vortrag Hardware Komponente</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
+          <h4 class="kachel-heading">
+            <button type="button" class="kachel-header" aria-controls="vortragKachelContent" aria-expanded="false">
+              <span class="kachel-title-wrap">
+                <span class="kachel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </span>
+                <span>
+                  <span class="kachel-title">Vortrag zur Hardware-Komponente</span>
+                  <span class="kachel-subtitle">Auftrag und Bewertungskriterien</span>
+                </span>
+              </span>
+              <span class="toggle-arrow" aria-hidden="true"></span>
+            </button>
+          </h4>
 
-          <div class="kachel-body">
+          <div class="kachel-body" id="vortragKachelContent">
             <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
 
               <!-- Header Bar with Quick Specs -->
@@ -1685,19 +1849,22 @@
 
         <!-- Tile 3: Fleissnote -->
         <div class="kachel" id="fleissnoteKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon" style="color: #d59b00; background: rgba(249, 198, 66, 0.15);">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title">Fleissnote</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
+          <h4 class="kachel-heading">
+            <button type="button" class="kachel-header" aria-controls="fleissnoteKachelContent" aria-expanded="false">
+              <span class="kachel-title-wrap">
+                <span class="kachel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </span>
+                <span>
+                  <span class="kachel-title">Fleissnote</span>
+                  <span class="kachel-subtitle">Abgaben und Punkte</span>
+                </span>
+              </span>
+              <span class="toggle-arrow" aria-hidden="true"></span>
+            </button>
+          </h4>
 
-          <div class="kachel-body">
+          <div class="kachel-body" id="fleissnoteKachelContent">
             <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px; width: 100%;">
 
               <div style="padding: 14px; background: var(--blue-soft); border: 1px solid rgba(37,99,235,.22); border-radius: 10px; color: var(--text); font-size: calc(13px * var(--font-scale)); line-height: 1.45;">
@@ -1804,10 +1971,9 @@
         </div>
       </section>
 
-      <section aria-label="Klasse B25" id="col-b25">
+      <section aria-labelledby="class-title-b25" id="col-b25">
         <div class="column-header">
-          <span class="class-badge">B25</span>
-          <h2 class="column-title">Klasse B25</h2>
+          <h3 id="class-title-b25" class="column-title">Klasse B25</h3>
         </div>
 
         <!-- KI-Einstieg: gemeinsame Kachel für B25 -->
@@ -1817,17 +1983,17 @@
               <div class="kachel-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg>
               </div>
-              <h3 class="kachel-title">Kreativ mit KI</h3>
+              <span class="kachel-title">Kreativ mit KI</span>
             </div>
-            <div class="toggle-arrow" aria-hidden="true">▼</div>
+            <span class="toggle-arrow" aria-hidden="true"></span>
           </summary>
           <div class="kachel-body">
             <div class="unterkacheln">
               <a class="unterkachel ki-link" href="advent/" target="_blank" rel="noopener">
-                <span class="ki-step">1</span><span>Adventsgeschichte</span><span aria-hidden="true">↗</span>
+                <span class="ki-step">1</span><span>Adventsgeschichte</span>
               </a>
               <a class="unterkachel ki-link" href="https://ib-pe.vercel.app/" target="_blank" rel="noopener">
-                <span class="ki-step">2</span><span>Prompt Engineering (IB-PE)</span><span aria-hidden="true">↗</span>
+                <span class="ki-step">2</span><span>Prompt Engineering (IB-PE)</span>
               </a>
             </div>
           </div>
@@ -1835,43 +2001,44 @@
 
         <!-- Tile 1: Tastenkombinationen -->
         <div class="kachel" id="tkKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title" id="title-TK-Overview">Tastenkombinationen</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
-          <div class="kachel-body">
+          <h4 class="kachel-heading">
+            <button type="button" class="kachel-header" aria-controls="tkKachelContent" aria-expanded="false">
+              <span class="kachel-title-wrap">
+                <span class="kachel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg>
+                </span>
+                <span>
+                  <span class="kachel-title" id="title-TK-Overview">Tastenkombinationen</span>
+                  <span class="kachel-subtitle">Kurs mit Aufgaben A1–A8</span>
+                </span>
+              </span>
+              <span class="toggle-arrow" aria-hidden="true"></span>
+            </button>
+          </h4>
+
+          <div class="kachel-body" id="tkKachelContent">
             <div class="unterkacheln">
-              <div class="unterkachel">
-                <div class="unterkachel-head">
-                  <h4 class="unterkachel-title"><span>📘</span> Tastenkombinationen · Kurs</h4>
-                  <a href="tk2/index.html" target="_blank" rel="noopener" class="btn-link" title="Kurs in neuem Tab öffnen" aria-label="Kurs in neuem Tab öffnen"></a>
-                </div>
-              </div>
+              <a class="unterkachel course-entry" href="tk2/index.html" target="_blank" rel="noopener" title="Kurs in neuem Tab öffnen">Kursübersicht öffnen</a>
             </div>
           </div>
         </div>
         <!-- Tile 2: Berufsorientierung -->
         <div class="kachel" id="boKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title">Berufsorientierung</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
+          <h4 class="kachel-heading">
+            <button type="button" class="kachel-header" aria-controls="boKachelContent" aria-expanded="false">
+              <span class="kachel-title-wrap">
+                <span class="kachel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <span>
+                  <span class="kachel-title">Berufsorientierung</span>
+                </span>
+              </span>
+              <span class="toggle-arrow" aria-hidden="true"></span>
+            </button>
+          </h4>
 
-          <div class="kachel-body">
+          <div class="kachel-body" id="boKachelContent">
             <div class="unterkacheln">
               
               <!-- Unterkachel: Ordnerstruktur BO -->
@@ -1940,95 +2107,90 @@
           </div>
         </div>
 
-        <!-- Tile 2: Accounts (Eigenständige Kachel) -->
-        <div class="kachel" id="accountsKachel">
-          <div class="kachel-header" onclick="toggleKachel(this)">
-            <div class="kachel-title-wrap">
-              <div class="kachel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <div>
-                <h3 class="kachel-title">Accounts</h3>
-              </div>
-            </div>
-            <div class="toggle-arrow">▼</div>
-          </div>
-
-          <div class="kachel-body">
-            <div class="accounts-graphic">
-              <!-- Microsoft Account (1st) -->
-              <div class="account-card microsoft">
-                <div class="account-logo">
-                  <svg width="34" height="34" viewBox="0 0 22 22">
-                    <rect x="0" y="0" width="10.2" height="10.2" fill="#F25022"/>
-                    <rect x="11.8" y="0" width="10.2" height="10.2" fill="#7FBA00"/>
-                    <rect x="0" y="11.8" width="10.2" height="10.2" fill="#00A4EF"/>
-                    <rect x="11.8" y="11.8" width="10.2" height="10.2" fill="#FFB900"/>
-                  </svg>
-                </div>
-                <h5 class="account-title">Microsoft Account</h5>
-                <p class="account-desc">vorname.nachname@sus.gsu-so.ch</p>
-                <div class="account-badges">
-                  <a href="https://portal.office.com" target="_blank" rel="noopener" class="badge-link">
-                    Office 365 ↗
-                  </a>
-                  <a href="https://gsusoch-my.sharepoint.com" target="_blank" rel="noopener" class="badge-link">
-                    OneDrive ↗
-                  </a>
-                  <a href="https://outlook.office.com/" target="_blank" rel="noopener" class="badge-link">
-                    Outlook ↗
-                  </a>
-                </div>
-              </div>
-
-              <!-- Google Account (2nd) -->
-              <div class="account-card google">
-                <div class="account-logo">
-                  <svg width="34" height="34" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                  </svg>
-                </div>
-                <h5 class="account-title">Google Account</h5>
-                <p class="account-desc">vorname.nachname@gsu-schule.ch</p>
-                <div class="account-badges">
-                  <a href="https://gemini.google.com" target="_blank" rel="noopener" class="badge-link">
-                    Gemini ↗
-                  </a>
-                  <a href="https://drive.google.com" target="_blank" rel="noopener" class="badge-link">
-                    Drive ↗
-                  </a>
-                  <a href="https://mail.google.com" target="_blank" rel="noopener" class="badge-link">
-                    Gmail ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </section>
 
     </div>
 
-    <footer class="site-footer">
-      <div class="footer-container">
-        <div class="copyright">&copy; 2026 GSU</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
-          <a href="https://bo2026.vercel.app" target="_blank" rel="noopener" class="footer-link">
-            <span>BO 2026</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </a>
-          <a href="https://WAH2026.vercel.app" target="_blank" rel="noopener" class="footer-link">
-            <span>WAH 2026</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </a>
+  </main>
+
+  <footer class="site-footer portal-shell">
+    <div class="kachel" id="accountsKachel">
+      <h2 class="kachel-heading">
+        <button type="button" class="kachel-header" aria-controls="accountsKachelContent" aria-expanded="false">
+          <span class="kachel-title-wrap">
+            <span class="kachel-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <span>
+              <span class="kachel-title">Accounts</span>
+            </span>
+          </span>
+          <span class="toggle-arrow" aria-hidden="true"></span>
+        </button>
+      </h2>
+
+      <div class="kachel-body" id="accountsKachelContent">
+        <div class="accounts-graphic">
+          <!-- Microsoft Account (1st) -->
+          <div class="account-card microsoft">
+            <div class="account-logo">
+              <svg width="34" height="34" viewBox="0 0 22 22">
+                <rect x="0" y="0" width="10.2" height="10.2" fill="#F25022"/>
+                <rect x="11.8" y="0" width="10.2" height="10.2" fill="#7FBA00"/>
+                <rect x="0" y="11.8" width="10.2" height="10.2" fill="#00A4EF"/>
+                <rect x="11.8" y="11.8" width="10.2" height="10.2" fill="#FFB900"/>
+              </svg>
+            </div>
+            <h3 class="account-title">Microsoft Account</h3>
+            <p class="account-desc">vorname.nachname@sus.gsu-so.ch</p>
+            <div class="account-badges">
+              <a href="https://portal.office.com" target="_blank" rel="noopener" class="badge-link">
+                Office 365 ↗
+              </a>
+              <a href="https://gsusoch-my.sharepoint.com" target="_blank" rel="noopener" class="badge-link">
+                OneDrive ↗
+              </a>
+              <a href="https://outlook.office.com/" target="_blank" rel="noopener" class="badge-link">
+                Outlook ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Google Account (2nd) -->
+          <div class="account-card google">
+            <div class="account-logo">
+              <svg width="34" height="34" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+            </div>
+            <h3 class="account-title">Google Account</h3>
+            <p class="account-desc">vorname.nachname@gsu-schule.ch</p>
+            <div class="account-badges">
+              <a href="https://gemini.google.com" target="_blank" rel="noopener" class="badge-link">
+                Gemini ↗
+              </a>
+              <a href="https://drive.google.com" target="_blank" rel="noopener" class="badge-link">
+                Drive ↗
+              </a>
+              <a href="https://mail.google.com" target="_blank" rel="noopener" class="badge-link">
+                Gmail ↗
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
-  </main>
+    </div>
+    <div class="footer-container">
+      <div class="copyright">&copy; 2026 GSU</div>
+      <div class="footer-links">
+        <a href="https://bo2026.vercel.app" target="_blank" rel="noopener" class="footer-link">BO 2026</a>
+        <a href="https://WAH2026.vercel.app" target="_blank" rel="noopener" class="footer-link">WAH 2026</a>
+      </div>
+    </div>
+  </footer>
     <!-- Optional Erzwelt access: the teacher checks the 14 submitted PDFs before giving out the code. -->
     <dialog id="erzweltAccessDialog" class="erzwelt-access-dialog" aria-labelledby="erzweltAccessTitle">
       <div class="erzwelt-dialog-inner">
@@ -2138,43 +2300,57 @@
   <script>
     const gearBtn = document.getElementById('gearBtn');
     const settingsPanel = document.getElementById('settingsPanel');
+    const accordionButtons = document.querySelectorAll('button.kachel-header');
+    const KACHEL_STATE_KEY = 'ib-kachel-states-v1';
+
+    function setKachelOpen(button, open) {
+      button.closest('.kachel').classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    }
 
     function saveKachelStates() {
       const states = {};
-      document.querySelectorAll('.kachel[id]').forEach(k => {
-        states[k.id] = k.classList.contains('open');
+      accordionButtons.forEach(button => {
+        states[button.closest('.kachel').id] = button.getAttribute('aria-expanded') === 'true';
       });
-      localStorage.setItem('ib-kachel-states-v1', JSON.stringify(states));
+      localStorage.setItem(KACHEL_STATE_KEY, JSON.stringify(states));
     }
 
     function restoreKachelStates() {
       try {
-        const stored = localStorage.getItem('ib-kachel-states-v1');
-        if (!stored) return;
-        const states = JSON.parse(stored);
-        document.querySelectorAll('.kachel[id]').forEach(k => {
-          if (k.id in states) {
-            k.classList.toggle('open', !!states[k.id]);
-          }
+        const states = JSON.parse(localStorage.getItem(KACHEL_STATE_KEY)) || {};
+        accordionButtons.forEach(button => {
+          setKachelOpen(button, Boolean(states[button.closest('.kachel').id]));
         });
       } catch (e) {}
     }
 
-    function toggleKachel(headerEl) {
-      const kachel = headerEl.parentElement;
-      kachel.classList.toggle('open');
-      saveKachelStates();
-    }
-
-
-    gearBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      settingsPanel.classList.toggle('open');
+    accordionButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        setKachelOpen(button, button.getAttribute('aria-expanded') !== 'true');
+        saveKachelStates();
+      });
     });
 
-    document.addEventListener('click', (e) => {
-      if (!settingsPanel.contains(e.target) && !gearBtn.contains(e.target)) {
-        settingsPanel.classList.remove('open');
+    function setSettingsOpen(open) {
+      settingsPanel.classList.toggle('open', open);
+      gearBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    gearBtn.addEventListener('click', () => {
+      setSettingsOpen(!settingsPanel.classList.contains('open'));
+    });
+
+    document.addEventListener('click', event => {
+      if (!settingsPanel.contains(event.target) && !gearBtn.contains(event.target)) {
+        setSettingsOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && settingsPanel.classList.contains('open')) {
+        setSettingsOpen(false);
+        gearBtn.focus();
       }
     });
 
@@ -2273,27 +2449,16 @@
 
           if (!colB24 || !colB25) return;
           
+          const activeFilter = ['b24', 'b25'].includes(val) ? val : 'all';
           filterBtns.forEach(btn => {
-            if (btn.dataset.val === val) {
-              btn.classList.add('active');
-            } else {
-              btn.classList.remove('active');
-            }
+            const active = btn.dataset.val === activeFilter;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
           });
 
-          if (val === 'b24') {
-            colB24.classList.remove('hidden-col');
-            colB25.classList.add('hidden-col');
-            if (grid) grid.classList.add('single-col');
-          } else if (val === 'b25') {
-            colB24.classList.add('hidden-col');
-            colB25.classList.remove('hidden-col');
-            if (grid) grid.classList.add('single-col');
-          } else {
-            colB24.classList.remove('hidden-col');
-            colB25.classList.remove('hidden-col');
-            if (grid) grid.classList.remove('single-col');
-          }
+          colB24.classList.toggle('hidden-col', activeFilter === 'b25');
+          colB25.classList.toggle('hidden-col', activeFilter === 'b24');
+          grid.classList.toggle('single-col', activeFilter !== 'all');
         }
 
         function saveClassFilter(val) {
@@ -2351,7 +2516,7 @@
           if (e.key === FONT_KEY || e.key === 'onedrive_font_size') {
             if (e.newValue) applyFontSize(e.newValue);
           }
-          if (e.key === 'ib-class-filter') {
+            if (e.key === CLASS_FILTER_KEY) {
             if (e.newValue) applyClassFilter(e.newValue);
           }
         });
@@ -2359,27 +2524,6 @@
     </script>
 
     <script>
-
-      function initPremiumTaskCards() {
-        document.querySelectorAll('#hwKachel .task-card').forEach(function(card) {
-          const link = card.querySelector('.btn-link');
-          const title = card.querySelector('.unterkachel-title');
-          if (!link || !title) return;
-          card.tabIndex = 0;
-          card.setAttribute('role', 'link');
-          card.setAttribute('aria-label', title.textContent.trim() + ' öffnen');
-          card.addEventListener('click', function(event) {
-            if (event.target.closest('.btn-link')) return;
-            link.click();
-          });
-          card.addEventListener('keydown', function(event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              link.click();
-            }
-          });
-        });
-      }
 
       function initSilentLaunchCards() {
         document.querySelectorAll('#col-b25 .unterkachel').forEach(function(card) {
@@ -2406,12 +2550,6 @@
       function checkCompletionStatus() {
         const checkSvgHTML = '<span class="task-check" aria-hidden="true">✓</span>';
 
-        if (!document.getElementById('done-btn-style')) {
-           const style = document.createElement('style');
-           style.id = 'done-btn-style';
-           style.innerHTML = '.btn-link.btn-done { background: #10b981 !important; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25) !important; } .btn-link.btn-done:hover { background: #059669 !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important; }';
-           document.head.appendChild(style);
-        }
 
         function markDone(id) {
           const titleEl = document.getElementById(id);
@@ -2423,6 +2561,8 @@
                 btn.classList.add('btn-done');
                 btn.innerHTML = '<span class="btn-status-text">Erledigt</span>' + checkSvgHTML;
                 btn.title = 'Erfolgreich abgeschlossen! (Erneut öffnen)';
+                btn.setAttribute('aria-label', titleEl.textContent.trim() + ', erledigt. Erneut öffnen');
+                btn.removeAttribute('aria-labelledby');
                 kachel.classList.add('task-done');
                 kachel.setAttribute('data-status', 'done');
               }
@@ -2526,7 +2666,6 @@
       }
 
       document.addEventListener('DOMContentLoaded', function() {
-        initPremiumTaskCards();
         initSilentLaunchCards();
         checkCompletionStatus();
       });
