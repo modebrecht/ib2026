@@ -6,6 +6,7 @@ on:
       - main
       - dev
       - render
+      - design/ib2026-redesign
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build main + dev + render
+    name: Build main + dev + render + redesign
     runs-on: ubuntu-latest
     steps:
       - name: Checkout triggering branch
@@ -40,16 +41,19 @@ jobs:
           git fetch --no-tags --depth=1 origin \
             +refs/heads/main:refs/remotes/origin/main \
             +refs/heads/dev:refs/remotes/origin/dev \
-            +refs/heads/render:refs/remotes/origin/render
+            +refs/heads/render:refs/remotes/origin/render \
+            +refs/heads/design/ib2026-redesign:refs/remotes/origin/design/ib2026-redesign
 
       - name: Assemble Pages site
         run: |
           rm -rf _site
-          mkdir -p _site/dev _site/render
+          mkdir -p _site/dev _site/render _site/redesign
 
           git archive refs/remotes/origin/main | tar -x -C _site
           git archive refs/remotes/origin/dev | tar -x -C _site/dev
           git archive refs/remotes/origin/render | tar -x -C _site/render
+          git archive refs/remotes/origin/design/ib2026-redesign | tar -x -C _site/redesign
+          test -s _site/redesign/index.html
 
           # TK2 A8 comes directly from the checked-in dev branch archive.
           for file in \
