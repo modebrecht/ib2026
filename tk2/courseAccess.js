@@ -96,23 +96,7 @@
     });
   }
 
-  function openIndexCards(){
-    document.querySelectorAll('.module[id^="module-a"]').forEach(function(card){
-      card.classList.remove('locked');
-      var state=card.querySelector('.module-state');
-      if(state&&!card.classList.contains('done'))state.textContent='offen';
-      var btn=card.querySelector('.module-btn');
-      if(btn){
-        btn.removeAttribute('aria-disabled');
-        btn.style.display='inline-flex';
-        var id=(card.id||'').replace('module-','').toUpperCase();
-        if(/^A[1-6]$/.test(id))btn.textContent=id+' öffnen ➔';
-      }
-    });
-  }
-
   syncA3CompatibilityScore();
   installChordKeyHoldStyles();
   installChordHoldTiming();
-  document.addEventListener('DOMContentLoaded',openIndexCards);
 })();

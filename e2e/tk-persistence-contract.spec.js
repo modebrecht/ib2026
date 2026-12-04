@@ -140,7 +140,7 @@ test.describe('TK2 persistence contract A1-A7', () => {
     expect(restoredProgress.pdfReady).toBe(true);
   });
 
-  test('index derives A1-A7 Done state while A8 remains open after reload', async ({ page }) => {
+  test('saved results leave all eight worksheet links available after reload', async ({ page }) => {
     await openClean(page, '/tk2/index.html');
     const now = '2026-08-29T12:00:00.000Z';
     await writeJson(page, 'tk_quest_scores_v1', {
@@ -173,13 +173,9 @@ test.describe('TK2 persistence contract A1-A7', () => {
 
     await page.reload({ waitUntil: 'domcontentloaded' });
     for (let i = 1; i <= 7; i += 1) {
-      await expect(page.locator(`#module-a${i}`)).toHaveClass(/done/);
-      await expect(page.locator(`#module-a${i} .module-state`)).toHaveText('Done');
+      await expect(page.locator(`#module-a${i} a`)).toHaveAttribute('href', `A${i}.html`);
     }
-    await expect(page.locator('#module-a8')).not.toHaveClass(/done/);
-    await expect(page.locator('#module-a8 .module-state')).toHaveText('offen');
-    await expect(page.locator('#progressText')).toHaveText('7 / 8');
-    await expect(page.locator('#courseDone')).toBeHidden();
-    await expect(page.locator('#resumeBtn')).toHaveAttribute('href', 'A8/');
+    await expect(page.locator('#module-a8 a')).toHaveAttribute('href', 'A8/');
+    await expect(page.locator('.module-state, #progressText, #courseDone, #resumeBtn, #module-pdf')).toHaveCount(0);
   });
 });

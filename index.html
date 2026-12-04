@@ -1854,16 +1854,6 @@
                   <a href="tk2/index.html" target="_blank" rel="noopener" class="btn-link" title="Kurs in neuem Tab öffnen" aria-label="Kurs in neuem Tab öffnen"></a>
                 </div>
               </div>
-    <div class="unterkachel">
-      <div class="unterkachel-head">
-        <div>
-          <h4 class="unterkachel-title" id="title-TK-P1" style="margin-bottom: 2px;">
-            <span class="task-number">P1</span><span class="task-name">Übungsprüfung Tastenkombinationen</span>
-          </h4>
-        </div>
-        <a href="tk2/P1.docx" download="P1_Uebungspruefung_Tastenkombinationen.docx" class="btn-link" title="Übungsprüfung herunterladen" aria-label="Übungsprüfung als DOCX herunterladen"><span class="btn-status-text">DOCX ↓</span></a>
-      </div>
-    </div>
             </div>
           </div>
         </div>
@@ -2530,37 +2520,6 @@
             const parsed = JSON.parse(a14Data);
             if (parsed && Number(parsed.bestScore) >= 10) markDone('title-A14');
           }
-
-          let tkCourseDone = false;
-          const tkQuestData = localStorage.getItem('tk_quest_scores_v1');
-          const tkA4Data = localStorage.getItem('tk_a4_progress_v1');
-          const tkA5Data = localStorage.getItem('tk_a5_progress_v1');
-
-          if (tkQuestData && tkA4Data && tkA5Data) {
-            const q = JSON.parse(tkQuestData);
-            const a4Sets = JSON.parse(tkA4Data);
-            const a5Sets = JSON.parse(tkA5Data);
-            function attempts(entry) {
-              if (!entry) return 0;
-              if (typeof entry.attempts === 'number') return entry.attempts;
-              return typeof entry.first === 'number' ? 1 : 0;
-            }
-            const tkA1Done = (q.q3 || 0) >= 70;
-            const tkA2Done = (q.q6 || 0) >= 70;
-            const tkA3Done = q.q7 === 100;
-            const tkA4Done = ['A','B'].every(function (key) {
-              return attempts(a4Sets[key]) >= 2;
-            });
-            const tkA5Done = ['A','B','C','D'].every(function (key) {
-              return a5Sets[key] && typeof a5Sets[key].first === 'number';
-            });
-            tkCourseDone = tkA1Done && tkA2Done && tkA3Done && tkA4Done && tkA5Done;
-          }
-
-          if (tkCourseDone) {
-            markDone('title-TK-Overview');
-          }
-
         } catch (e) {
           console.error("Fehler beim Überprüfen des Fortschritts:", e);
         }

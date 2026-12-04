@@ -157,7 +157,7 @@ test('A7 full student journey: 10 challenge + 10 hunt + complete memory + reload
 
   await assertPdfDownload(page, '#downloadEvidencePdf');
 
-  // 5) Reload contract and index Done state.
+  // 5) Reload the worksheet and verify the training evidence persists.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.locator('[data-view="evidence"]').first().click();
   await expect(page.locator('#evidenceStatus')).toHaveText('PDF bereit ✓');
@@ -168,8 +168,7 @@ test('A7 full student journey: 10 challenge + 10 hunt + complete memory + reload
   expect(progress.completedStations).toBe(3);
 
   await page.goto(`${BASE_URL}/tk2/index.html`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#module-a7')).toHaveClass(/done/);
-  await expect(page.locator('#module-a7 .module-state')).toHaveText('Done');
+  await expect(page.locator('#module-a7 a')).toHaveAttribute('href', 'A7.html');
 
   expect(errors, `Uncaught browser errors: ${errors.join(' | ')}`).toEqual([]);
 });

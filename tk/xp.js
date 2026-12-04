@@ -588,9 +588,7 @@ function downloadCertificatePDF(studentName) {
     }
 }
 
-// tk2 uses one shared PDF exporter for A1-A5 and the course overview.
-// The synchronous insert keeps the index PDF card available before its
-// particle initializer scans the module cards.
+// Load the shared TK2 worksheet scripts in document order.
 if (location.pathname.includes('/tk2/')) {
     document.write('<script src="pdf.js"><\/script>');
 }

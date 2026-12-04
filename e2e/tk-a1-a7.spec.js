@@ -95,6 +95,9 @@ test.describe('TK2 production smoke: A1-A7', () => {
     const errors = collectPageErrors(page);
     await openTk(page, '/tk2/index.html');
 
+    await expect(page.locator('#resumeBtn, .progress-card, .module-state, #module-pdf')).toHaveCount(0);
+    await downloadFrom(page, 'a[href="P1.docx"]', 'docx', 'PK', 'P1_Uebungspruefung_Tastenkombinationen.docx');
+
     for (let i = 1; i <= 7; i += 1) {
       const card = page.locator(`#module-a${i}`);
       await expect(card).toBeVisible();
@@ -230,8 +233,7 @@ test.describe('TK2 production smoke: A1-A7', () => {
     }
 
     await page.goto(`${BASE_URL}/tk2/index.html`, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#module-a3')).toHaveClass(/done/);
-    await expect(page.locator('#module-a3 .module-state')).toHaveText('Done');
+    await expect(page.locator('#module-a3 a')).toHaveAttribute('href', 'A3.html');
     expectNoPageErrors(errors);
   });
 
